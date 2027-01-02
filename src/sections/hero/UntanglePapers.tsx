@@ -76,7 +76,7 @@ function RequestNote({ c }: P) {
         }}
       >
         <div style={{ padding: c ? "19px 0 0 14px" : "25px 0 0 37px" }}>
-          <div style={hand(c ? 13 : 17, OBJ.pen, { lineHeight: `${line}px` })}>
+          <div style={hand(c ? 14 : 17, OBJ.pen, { lineHeight: `${line}px` })}>
             need job work
             <br />
             done, <span style={{ color: OBJ.red, textDecoration: "underline" }}>URGENT!!</span>
@@ -106,11 +106,11 @@ function PoSheet({ c }: P) {
   ];
   return (
     <Sheet style={{ background: "#fff", borderRadius: 4, fontFamily: OBJ.office }}>
-      <div className="flex items-center whitespace-nowrap font-bold" style={{ background: x.bar, color: "#fff", fontSize: c ? 13 : 15, height: c ? 22 : 30, padding: c ? "0 6px 0 26px" : "0 12px 0 52px" }}>
+      <div className="flex items-center whitespace-nowrap font-bold" style={{ background: x.bar, color: "#fff", fontSize: c ? 14 : 16, height: c ? 22 : 30, padding: c ? "0 6px 0 26px" : "0 12px 0 52px" }}>
         PO copy (3) FINAL.xlsx
       </div>
       {rows.map((r, i) => (
-        <div key={i} className="flex" style={{ height: c ? 21.5 : 31, fontSize: c ? 13 : 15, ...r[3] }}>
+        <div key={i} className="flex" style={{ height: c ? 21.5 : 31, fontSize: c ? 14 : 16, ...r[3] }}>
           <span className="flex shrink-0 items-center justify-center" style={{ width: c ? 18 : 26, background: x.gutter, color: "#5d625e", fontWeight: 400, borderRight: `1px solid ${x.line}`, borderBottom: `1px solid ${x.line}` }}>
             {i + 1}
           </span>
@@ -129,7 +129,7 @@ function PoSheet({ c }: P) {
 function MaterialSticky({ c }: P) {
   return (
     <Sheet style={{ background: OBJ.sticky.bg, borderRadius: "2px 2px 3px 26px / 2px 2px 3px 9px" }}>
-      <div style={{ ...hand(c ? 13 : 21, OBJ.sticky.ink, { lineHeight: 1.22 }), padding: c ? "24px 0 0 15px" : "38px 0 0 16px" }}>
+      <div style={{ ...hand(c ? 14 : 21, OBJ.sticky.ink, { lineHeight: 1.22 }), padding: c ? "24px 0 0 15px" : "38px 0 0 16px" }}>
         material
         <br />
         issued??
@@ -145,12 +145,12 @@ function GatePass({ c }: P) {
   const row = (label: string, v?: string) => (
     <div className="flex gap-1.5" style={{ marginTop: c ? 4 : 8 }}>
       <span>{label}</span>
-      <span className="flex-1" style={{ borderBottom: "1.5px dotted #A8506A", ...(v ? hand(c ? 13 : 15, OBJ.pen, { lineHeight: 1 }) : {}) }}>{v}</span>
+      <span className="flex-1" style={{ borderBottom: "1.5px dotted #A8506A", ...(v ? hand(c ? 14 : 16, OBJ.pen, { lineHeight: 1 }) : {}) }}>{v}</span>
     </div>
   );
   return (
     <Sheet style={{ background: OBJ.carbon.bg, borderRadius: 3 }}>
-      <div className="font-bold" style={{ fontFamily: OBJ.typed, padding: c ? "8px 9px" : "12px 15px", color: OBJ.carbon.ink, fontSize: c ? 13 : 15, lineHeight: c ? 1.25 : 1.4 }}>
+      <div className="font-bold" style={{ fontFamily: OBJ.typed, padding: c ? "8px 9px" : "12px 15px", color: OBJ.carbon.ink, fontSize: c ? 14 : 16, lineHeight: c ? 1.25 : 1.4 }}>
         <div style={{ fontSize: c ? 15 : 19 }}>Gate pass</div>
         {row("Item", "assorted")}
         {row("Vehicle")}
@@ -158,7 +158,7 @@ function GatePass({ c }: P) {
       </div>
       <div
         className="absolute font-bold"
-        style={{ fontFamily: OBJ.typed, right: c ? 6 : 12, bottom: c ? 6 : 11, fontSize: c ? 13 : 19, color: OBJ.red, border: `${c ? 2 : 3}px solid ${OBJ.red}`, borderRadius: 4, padding: c ? "0 4px" : "1px 8px", transform: "rotate(-13deg)", opacity: 0.85 }}
+        style={{ fontFamily: OBJ.typed, right: c ? 6 : 12, bottom: c ? 6 : 11, fontSize: c ? 14 : 19, color: OBJ.red, border: `${c ? 2 : 3}px solid ${OBJ.red}`, borderRadius: 4, padding: c ? "0 4px" : "1px 8px", transform: "rotate(-13deg)", opacity: 0.85 }}
       >
         NO SIGN
       </div>
@@ -182,7 +182,7 @@ function Challan({ c }: P) {
           challan
         </div>
         <div style={{ borderTop: "1.5px dashed #5F9DBD", margin: c ? "6px 0" : "10px 0" }} />
-        <div style={hand(c ? 13 : 17, OBJ.pen, { lineHeight: 1.3 })}>
+        <div style={hand(c ? 14 : 17, OBJ.pen, { lineHeight: 1.3 })}>
           recd. short??
           <br />
           count again
@@ -199,12 +199,12 @@ function EmailThread({ c }: P) {
     <Sheet style={{ background: "#FCFBF8", borderRadius: c ? 5 : 7, fontFamily: OBJ.office }}>
       <div style={{ padding: c ? "9px 10px" : "14px 16px" }}>
         <div className="flex items-center" style={{ gap: c ? 6 : 10 }}>
-          <span className="grid shrink-0 place-items-center rounded-full font-bold" style={{ width: c ? 20 : 30, height: c ? 20 : 30, background: "#7A6FC4", color: "#fff", fontSize: c ? 13 : 15 }}>
+          <span className="grid shrink-0 place-items-center rounded-full font-bold" style={{ width: c ? 20 : 30, height: c ? 20 : 30, background: "#7A6FC4", color: "#fff", fontSize: c ? 14 : 16 }}>
             ?
           </span>
-          <span className="whitespace-nowrap font-bold" style={{ fontSize: c ? 14 : 16 }}>RE: RE: FW: closure??</span>
+          <span className="whitespace-nowrap font-bold" style={{ fontSize: c ? 14 : 17 }}>RE: RE: FW: closure??</span>
         </div>
-        <div style={{ fontSize: c ? 13 : 15, lineHeight: 1.35, marginTop: c ? 5 : 8, color: "#3d3a34" }}>
+        <div style={{ fontSize: c ? 14 : 16, lineHeight: 1.35, marginTop: c ? 5 : 8, color: "#3d3a34", whiteSpace: "nowrap" }}>
           Can we close this one?
           <br />
           Numbers still don't match...
@@ -227,10 +227,10 @@ function Bubble({ c, bg, tail, children }: P & { bg: string; tail: "l" | "r"; ch
         fontFamily: OBJ.office,
         background: bg,
         color: OBJ.ink,
-        fontSize: c ? 13 : 16,
+        fontSize: c ? 14 : 16,
         borderRadius: tail === "l" ? "12px 12px 12px 2px" : "12px 12px 2px 12px",
         boxShadow: OBJ.shadow,
-        paddingRight: c ? 9 : 0, // clear of the string on small stages
+        paddingRight: c ? 4 : 0, // clear of the string on small stages
       }}
     >
       {children}
@@ -244,7 +244,7 @@ export function Scrap({ id, c }: P & { id: string }) {
   if (id === "stores")
     return (
       <Sheet style={{ background: OBJ.orange.bg, borderRadius: "2px 2px 18px 2px / 2px 2px 7px 2px" }}>
-        <div style={{ ...hand(c ? 13 : 17, OBJ.orange.ink), padding: c ? "21px 0 0 16px" : "24px 0 0 13px" }}>
+        <div style={{ ...hand(c ? 14 : 17, OBJ.orange.ink), padding: c ? "21px 0 0 16px" : "24px 0 0 13px" }}>
           call gate
           <br />
           before 5!
@@ -254,7 +254,7 @@ export function Scrap({ id, c }: P & { id: string }) {
   if (id === "ref")
     return (
       <Sheet style={{ background: "#fff", borderRadius: 2, border: `2px solid ${OBJ.excel.bar}` }}>
-        <div className="flex h-full items-center" style={{ fontFamily: OBJ.office, fontSize: c ? 13 : 16, padding: c ? "0 6px" : "0 10px" }}>
+        <div className="flex h-full items-center" style={{ fontFamily: OBJ.office, fontSize: c ? 14 : 16, padding: c ? "0 6px" : "0 10px" }}>
           =SUM(<span style={{ color: OBJ.red, fontWeight: 700 }}>#REF!</span>)
         </div>
       </Sheet>
@@ -264,7 +264,7 @@ export function Scrap({ id, c }: P & { id: string }) {
     <Sheet style={{ background: OBJ.manila, borderRadius: c ? "11px 3px 3px 11px" : "18px 4px 4px 18px" }}>
       <span className="absolute rounded-full" style={{ width: c ? 8 : 11, height: c ? 8 : 11, left: c ? 6 : 9, top: "50%", marginTop: c ? -4 : -5.5, background: "#5a4524", boxShadow: "0 0 0 2px #b98f4f" }} />
       <div className="grid h-full place-items-center" style={{ paddingLeft: c ? 15 : 24 }}>
-        <span className="font-bold" style={{ fontFamily: OBJ.typed, color: OBJ.red, border: `${c ? 2 : 3}px solid ${OBJ.red}`, borderRadius: 4, fontSize: c ? 13 : 21, lineHeight: 1.25, padding: c ? "0 4px" : "1px 8px", opacity: 0.88 }}>
+        <span className="font-bold" style={{ fontFamily: OBJ.typed, color: OBJ.red, border: `${c ? 2 : 3}px solid ${OBJ.red}`, borderRadius: 4, fontSize: c ? 14 : 21, lineHeight: 1.25, padding: c ? "0 4px" : "1px 8px", opacity: 0.88 }}>
           PENDING
         </span>
       </div>
@@ -278,7 +278,7 @@ export const STEPS = [
   { name: "Request", sub: "One form, one owner, drawing attached" },
   { name: "Purchase order", sub: "Maker raises, checker approves" },
   { name: "Material issue", sub: "Issued against the BOM" },
-  { name: "Gate out", sub: "Scanned and signed before it leaves" },
+  { name: "Gate outward", sub: "Scanned and signed before it leaves" },
   { name: "Inward receipt", sub: "Every piece counted" },
   { name: "Closure", sub: "Every quantity reconciled" },
 ];
@@ -299,24 +299,30 @@ export const Tick = ({ s = 10, w = 1.9 }: { s?: number; w?: number }) => (
 );
 
 type Fit = { g: Geo };
+/** the smallest type on the cards */
+const small = (g: Geo) => 14 * g.z;
 
-function Chip({ g: { phone, z }, children, bg }: Fit & { children: ReactNode; bg: string }) {
+function Chip({ g, children, bg }: Fit & { children: ReactNode; bg: string }) {
+  const { phone, z } = g;
   return (
-    <span className="inline-flex items-center whitespace-nowrap font-medium" style={{ background: bg, color: OBJ.ink, borderRadius: phone ? 5 : 7 * z, fontSize: 13 * z, lineHeight: 1.5, padding: phone ? "2px 7px" : `${3 * z}px ${9 * z}px`, gap: phone ? 4 : 5 * z }}>
+    <span className="inline-flex items-center whitespace-nowrap font-medium" style={{ background: bg, color: OBJ.ink, borderRadius: phone ? 5 : 7 * z, fontSize: small(g), lineHeight: 1.5, padding: phone ? "2px 7px" : `${3 * z}px ${9 * z}px`, gap: phone ? 4 : 5 * z }}>
       <Tick s={10 * z} /> {children}
     </span>
   );
 }
 
-function StepVisual({ k, g }: Fit & { k: number }) {
+/** a box or a bar that nobody has filled in */
+const NOT_YET = "#DDD7C9";
+
+function StepVisual({ k, g, blank }: Fit & { k: number; blank?: boolean }) {
   const { tints, split, dim } = OBJ.ui;
   const { phone, z } = g;
   if (k === 0) return <Chip g={g} bg={tints[0]}>Raised</Chip>;
   if (k === 1)
     return (
       <span className="flex" style={{ gap: 5 * z }}>
-        <Chip g={g} bg={tints[1]}>{phone ? "Approved" : "Maker"}</Chip>
-        {!phone && <Chip g={g} bg={tints[1]}>Checker</Chip>}
+        <Chip g={g} bg={tints[1]}>{g.W < 560 ? "Approved" : "Maker"}</Chip>
+        {g.W >= 560 && <Chip g={g} bg={tints[1]}>Checker</Chip>}
       </span>
     );
   if (k === 2) {
@@ -324,8 +330,8 @@ function StepVisual({ k, g }: Fit & { k: number }) {
     return (
       <span className="flex items-center" style={{ gap: phone ? 3 : 4 * z }}>
         {[0, 1, 2, 3].map((i) => (
-          <span key={i} className="grid place-items-center" style={{ width: box, height: box, borderRadius: box / 4, background: tints[2] }}>
-            <Tick s={box * 0.48} />
+          <span key={i} className="grid place-items-center" style={{ width: box, height: box, borderRadius: box / 4, background: blank ? NOT_YET : tints[2], transition: `background-color .25s ${i * 0.07}s` }}>
+            <span style={{ opacity: blank ? 0 : 1, transition: `opacity .25s ${i * 0.07}s` }}><Tick s={box * 0.48} /></span>
           </span>
         ))}
       </span>
@@ -337,11 +343,11 @@ function StepVisual({ k, g }: Fit & { k: number }) {
       <span className="block" style={{ width: phone ? 81 : 158 * z }}>
         <span className="flex overflow-hidden" style={{ height: 11 * z, borderRadius: 3, gap: 2 }}>
           {[6, 2, 1.4].map((f, i) => (
-            <i key={i} style={{ flex: f, background: split[i] }} />
+            <i key={i} style={{ flex: f, background: blank ? NOT_YET : split[i], transition: `background-color .25s ${i * 0.1}s` }} />
           ))}
         </span>
         {!phone && (
-          <span className="flex justify-between" style={{ marginTop: 3 * z, fontSize: 13 * z, lineHeight: 1.2, color: dim }}>
+          <span className="flex justify-between" style={{ marginTop: 3 * z, fontSize: small(g), lineHeight: 1.2, color: dim }}>
             <span>Used</span>
             <span>Returned</span>
             <span>Scrap</span>
@@ -352,7 +358,8 @@ function StepVisual({ k, g }: Fit & { k: number }) {
   return null;
 }
 
-export function StepCard({ k, g }: Fit & { k: number }) {
+/** `note` stands in for the usual line under the step's name; `mark` is what the closing box says; `blank` empties its boxes */
+export function StepCard({ k, g, note, blank, mark = "tick" }: Fit & { k: number; note?: string; blank?: boolean; mark?: "tick" | "cross" | "empty" }) {
   const s = STEPS[k];
   const u = OBJ.ui;
   const { compact: c, phone, z } = g;
@@ -372,16 +379,16 @@ export function StepCard({ k, g }: Fit & { k: number }) {
     >
       <span className="grid shrink-0 place-items-center" style={{ width: tile, height: tile, borderRadius: tile * 0.22, background: u.tints[k] }}>
         <svg width={tile * 0.58} height={tile * 0.58} viewBox="0 0 20 20" fill="none" stroke={OBJ.ink} strokeWidth={last ? 2.2 : 1.5} strokeLinejoin="round" strokeLinecap="round" aria-hidden>
-          <path d={ICONS[k]} />
+          {last && mark !== "tick" ? mark === "cross" && <path d="M5 5l10 10M15 5L5 15" stroke={OBJ.red} strokeWidth={2.8} /> : <path d={ICONS[k]} />}
         </svg>
       </span>
       <span className="min-w-0 flex-1">
         <span className="block truncate font-semibold" style={{ fontSize: 16 * z, lineHeight: 1.2, letterSpacing: "-.01em" }}>{s.name}</span>
         {!phone && g.rows[k].h >= 38 && (
-          <span className="block truncate" style={{ fontSize: 13 * z, lineHeight: 1.3, color: last ? u.onDarkDim : u.dim }}>{s.sub}</span>
+          <span className="block truncate" style={{ fontSize: small(g), lineHeight: 1.3, color: last ? u.onDarkDim : u.dim }}>{note ?? s.sub}</span>
         )}
       </span>
-      <span className="flex shrink-0 items-center"><StepVisual k={k} g={g} /></span>
+      <span className="flex shrink-0 items-center"><StepVisual k={k} g={g} blank={blank} /></span>
     </div>
   );
 }

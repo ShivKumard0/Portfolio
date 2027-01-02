@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { onRevive } from "./revive";
 import { DYE, Dye, FOUR, MOTIF, Motif, fit, weave } from "./weave";
 
 // Weaving is slow, so waiting canvases take turns: one per idle slice, nearest to the viewport first.
@@ -26,15 +27,15 @@ function schedule() {
   else setTimeout(next, 16);
 }
 
-/** Draws when the canvas comes near the viewport, and again only if its size changes. */
-export function useCanvas(draw: (canvas: HTMLCanvasElement) => void) {
+/** Draws when the canvas comes near the viewport, and again only if its size changes. `soon`: in the first quiet moment. */
+export function useCanvas(draw: (canvas: HTMLCanvasElement) => void, soon = false) {
   const ref = useRef<HTMLCanvasElement>(null);
   const latest = useRef(draw);
   latest.current = draw;
   useEffect(() => {
     const canvas = ref.current;
     if (!canvas) return;
-    let near = false;
+    let near = soon;
     let drawn = "";
     const size = () => `${canvas.clientWidth}x${canvas.clientHeight}`;
     const stale = () => near && canvas.clientWidth > 0 && size() !== drawn;
@@ -54,7 +55,7 @@ export function useCanvas(draw: (canvas: HTMLCanvasElement) => void) {
       io?.disconnect();
       io = new IntersectionObserver(
         (entries) => {
-          near = entries[entries.length - 1].isIntersecting;
+          near = soon || entries[entries.length - 1].isIntersecting;
           request();
         },
         { rootMargin: phone.matches ? "400px" : "800px" }
@@ -75,7 +76,13 @@ export function useCanvas(draw: (canvas: HTMLCanvasElement) => void) {
     urgent.observe(canvas);
     phone.addEventListener("change", watch);
     ro.observe(canvas);
+    // Pictures kept in plain memory are still there. Others of this kind are not, and nothing tells them apart.
+    const revived = onRevive(() => {
+      drawn = "";
+      request();
+    });
     return () => {
+      revived();
       io?.disconnect();
       urgent.disconnect();
       phone.removeEventListener("change", watch);
@@ -92,6 +99,7 @@ export function Cloth({
   cell = 4,
   feather = 0.42,
   seed = 11,
+  soon,
   className = "",
 }: {
   motif: Motif;
@@ -99,18 +107,19 @@ export function Cloth({
   cell?: number;
   feather?: number;
   seed?: number;
+  soon?: boolean;
   className?: string;
 }) {
   const ref = useCanvas((canvas) => {
     const { ctx, width, height } = fit(canvas);
     if (ctx) weave(ctx, { x: 0, y: 0, w: width, h: height }, cell, MOTIF[motif], dyes, seed, feather);
-  });
+  }, soon);
   return <canvas ref={ref} aria-hidden className={`block w-full ${className}`} />;
 }
 
-/** The woven border used where the page changes ground. */
-export function Border({ dyes = ["leaf", "turmeric"] as Dye[] }: { dyes?: Dye[] }) {
-  return <Cloth motif="chevron" dyes={dyes} cell={2.6} feather={0.16} className="h-8 md:h-11" />;
+/** The woven border used where the page changes ground. `flip` turns it over, so a section can have the same edge towards it above and below. */
+export function Border({ dyes = ["leaf", "turmeric"] as Dye[], flip = false }: { dyes?: Dye[]; flip?: boolean }) {
+  return <Cloth motif="chevron" dyes={dyes} cell={2.6} feather={0.16} soon className={`h-8 md:h-11 ${flip ? "-scale-y-100" : ""}`} />;
 }
 
 /** `dyed` coloured threads out of `total`. */

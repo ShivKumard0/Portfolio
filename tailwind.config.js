@@ -35,8 +35,8 @@ export default {
         },
       },
       fontFamily: {
-        display: ["Anek Latin", "Mukta", "sans-serif"],
-        sans: ["Mukta", "system-ui", "sans-serif"],
+        display: ["Anek Latin", "Anek stand-in", "Mukta", "sans-serif"],
+        sans: ["Mukta", "Mukta stand-in", "system-ui", "sans-serif"],
         mono: ["ui-monospace", "Consolas", "monospace"],
       },
       letterSpacing: { tightest: "-0.04em" },

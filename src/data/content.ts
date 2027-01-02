@@ -9,25 +9,38 @@ export const profile = {
   role: "Business Analyst → Product",
   tagline: "I turn messy enterprise processes into products people actually use.",
   headlineWords: ["Product Thinker", "Business Analyst", "Builder", "Problem Solver"],
-  location: "Hyderabad, India",
+  location: "anywhere in India",
   email: "shivkumard1824@gmail.com",
   phone: "+91 91319 85377",
   linkedin: "https://www.linkedin.com/in/shivkumard",
   github: "https://github.com/ShivKumard0",
   resumeUrl: "/Dunna_Shiv_Kumar_Resume.pdf",
-  availability: "Open to Product roles",
+  availability: "Open to Product, Analyst and Business Analyst roles",
   about: [
-    "My final-year research combined heart-rate variability, EDA, EEG and other signals into one real-time Stress Score. It was published at IEEE ICSCSS 2025, became the basis of a patent filing, and led to MINDMATE, an app I scoped from 20+ student interviews.",
-    "I'm now a Business Analyst at OpenDhi in Hyderabad, working on enterprise SaaS. I redesigned L&T's sub-contracting flow, drove the build of an expense platform with RBL Bank, and helped define a layer that runs journeys across ERP, HR and CRM without touching the core systems. I presented that proof of concept to CXOs.",
+    "I'm a Business Analyst at OpenDhi in Hyderabad, working on enterprise SaaS. I redesigned L&T's sub-contracting flow, drove the build of an expense platform with RBL Bank, and was a major contributor to SEL, one governed layer over a company's systems that leaves the core ones alone.",
+    "My research before OpenDhi turned heart-rate variability, skin response (EDA), brain activity (EEG) and other signals into one real-time Stress Score. It was published at the 2025 IEEE International Conference on Sustainable Computing and Smart Systems and became the basis of a patent filing. It also led to MINDMATE, an app I scoped from 20+ student interviews.",
     "Next I want a product role where I own a problem from discovery to the dashboard that shows whether it worked.",
   ],
 };
 
+/** `to` is where the number comes from, `door` the words in the label that lead there. */
 export const metrics = [
-  { value: 40, suffix: "%", label: "better process efficiency on L&T's sub-contracting flow" },
-  { value: 35, suffix: "%", label: "less material wastage and reconciliation effort" },
-  { value: 30, suffix: "L", prefix: "₹", label: "monthly recurring revenue my marketing sprints contributed to" },
-  { value: 1, suffix: "", label: "IEEE publication, now the basis of a patent filing" },
+  {
+    value: 40, suffix: "%", label: "better process efficiency on L&T's sub-contracting flow",
+    to: "#case-lnt", door: "L&T's sub-contracting flow",
+  },
+  {
+    value: 35, suffix: "%", label: "less material wastage and reconciliation effort",
+    to: "#case-lnt", door: "material wastage and reconciliation effort",
+  },
+  {
+    value: 30, suffix: "L", prefix: "₹", label: "monthly recurring revenue my marketing sprints contributed to",
+    to: "#journey", door: "my marketing sprints",
+  },
+  {
+    value: 1, suffix: "", label: "IEEE publication, now the basis of a patent filing",
+    to: "#research", door: "IEEE publication",
+  },
 ];
 
 export interface CaseStudy {
@@ -42,6 +55,8 @@ export interface CaseStudy {
   /** One line for the index at the top of the section. */
   result: string;
   impact: { stat: string; detail: string }[];
+  /** Figures the product is expected to reach, kept apart from what was reached. */
+  estimates?: { heading: string; items: { upTo?: boolean; stat: string; detail: string }[] };
   skills: string[];
   accent: string; // tailwind-safe accent key
 }
@@ -52,20 +67,30 @@ export const caseStudies: CaseStudy[] = [
     tag: "0 → 1 Product",
     title: "SEL: one layer over every system",
     org: "OpenDhi · Enterprise manufacturing clients (L&T, Triveni Turbine, SS Power)",
-    hook: "Nobody rips out their ERP. So I specified and prototyped a layer that sits on top.",
+    hook: "Nobody wants to rip out their ERP. So I specified and prototyped a layer that sits on top.",
     problem:
-      "SEL stands for Single Enterprise Landscape. Enterprise teams juggle ERP, HR and CRM systems with separate logins, duplicated access management and slow cross-system journeys. Replacing those systems is a non-starter. The business runs on them.",
+      "SEL stands for Single Enterprise Landscape. A big company runs on ERP, CRM, SCM, WMS, TMS, HRMS, VMS and PLM, each with its own login and its own access to manage. Procure to pay, order to cash, hire to retire and record to report all cross them, slowly. Replacing them all is a non-starter. The business runs on them.",
     actions: [
-      "On the project from inception: mapped how work runs today and how it should run across client systems, to define one AI-governed layer that runs journeys over ERP, HR and CRM without modifying the core systems.",
-      "Wrote the business and functional requirements for the layer, assessing impact on existing workflows and consolidating user access in one place.",
-      "Built the initial proof of concept through AI-assisted rapid prototyping and presented the cross-system data and process flow to CXO leadership; validated requirements with stakeholders and supported user acceptance testing.",
+      "I worked on SEL from day one and was a major contributor to its architecture. I mapped how work crosses client systems today and how it should, to define one AI-governed layer. It is configured, not coded. It runs over all of them and leaves the core systems alone.",
+      "I wrote the business and functional requirements: how the layer would change existing workflows, and how user access would sit in one place.",
+      "I built the first proof of concept with AI-assisted prototyping and showed CXO leadership how data and work move across the systems. I also validated the requirements with stakeholders and supported user acceptance testing.",
     ],
-    result: "Demoed to CXO leadership",
+    result: "Up to 40% lower cost, estimated",
     impact: [
-      { stat: "1 governed layer", detail: "over ERP, HR and CRM, core systems untouched" },
-      { stat: "Licence optimisation", detail: "access consolidated in one place, cutting turnaround time across systems" },
-      { stat: "CXO demo", detail: "proof of concept built and presented to CXO leadership" },
+      { stat: "1 governed layer", detail: "over eight kinds of enterprise system, core systems untouched" },
+      { stat: "Access in one place", detail: "and licences put to better use" },
+      { stat: "CXO demo", detail: "helped CXOs and management see that the product is viable" },
     ],
+    // From his product slide of 2 January 2027, which calls them indicative. Not results reached yet: keep "up to" and the heading.
+    estimates: {
+      heading: "Estimated gains, and four ways to start",
+      items: [
+        { upTo: true, stat: "40%", detail: "lower cost to run the systems, for a sample company of 1,000 users" },
+        { upTo: true, stat: "30%", detail: "lower AI token cost, with AI projects up to 30% faster" },
+        { upTo: true, stat: "30%", detail: "higher productivity, as work also runs on a phone" },
+        { stat: "4", detail: "ways to start: keep your ERP, upgrade it, start with a new one, or add a standby system inside India" },
+      ],
+    },
     skills: ["Process mapping", "BRD/FRD", "AI prototyping", "Stakeholder management", "UAT"],
     accent: "violet",
   },
@@ -74,19 +99,19 @@ export const caseStudies: CaseStudy[] = [
     tag: "Process Redesign",
     title: "L&T: sub-contracting, end to end",
     org: "OpenDhi · Larsen & Toubro",
-    hook: "Six hand-offs, one flow, and every quantity checked against the bill of materials.",
+    hook: "Material goes out as one number and ends up as three: used, returned, scrap. I redesigned the flow so the count is built in.",
     problem:
       "Sub-contracted material passes through six steps: request, purchase order, material issue, gate outward, inward receipt and closure. The quantities have to agree at the end of it.",
     actions: [
-      "Redesigned the complete flow from request through closure, with reconciliation built into the process itself.",
-      "Reconciled issued, consumed, returned and scrap quantities against bill-of-materials ratios.",
-      "Wrote the functional requirements and the role-based access rules, and supported L&T's proof-of-concept testing.",
+      "I redesigned the whole flow and built the reconciliation into the process itself.",
+      "It checks issued, consumed, returned and scrap quantities against bill-of-materials ratios.",
+      "I wrote the functional requirements and role-based access rules, and supported L&T's proof-of-concept testing.",
     ],
     result: "40% better process efficiency",
     impact: [
-      { stat: "40%", detail: "improvement in process efficiency" },
-      { stat: "35%", detail: "less material wastage & reconciliation effort" },
-      { stat: "End-to-end", detail: "one flow from request to closure" },
+      { stat: "40%", detail: "better process efficiency" },
+      { stat: "35%", detail: "less material wasted, less effort reconciling" },
+      { stat: "One flow", detail: "from request to closure" },
     ],
     skills: ["Process redesign", "FRD", "RBAC", "BOM reconciliation", "PoC support"],
     accent: "amber",
@@ -96,17 +121,17 @@ export const caseStudies: CaseStudy[] = [
     tag: "Fintech Build",
     title: "ONC: expense management with RBL Bank",
     org: "OpenDhi · RBL Bank",
-    hook: "Expense reports die in inboxes. We added bill scanning and deadlines that escalate.",
+    hook: "Expense reports die in inboxes. I drove the build of an app that scans bills and escalates late approvals.",
     problem:
-      "Corporate expense programmes stall on manual bill capture, untracked approvals and single-purpose cards. Employers needed one platform; employees needed one card that understands context.",
+      "Expenses stall when bills are typed in by hand, approvals go untracked and each card does one job. Employers needed one platform. Employees needed one card that can tell lunch from fuel.",
     actions: [
-      "Drove the end-to-end build of the employer web app and employee mobile app, integrated with RBL Bank's multi-wallet RuPay prepaid card for meal, fuel, travel, reimbursement and other purpose wallets.",
-      "Added an OCR module that reads bills, which cut the manual data entry.",
-      "Designed deadlines that escalate on their own, so an approval can't silently stall.",
+      "I drove the build of a web app for employers and a mobile app for employees, both on RBL Bank's multi-wallet RuPay prepaid card for meal, fuel, travel and reimbursement.",
+      "I added text recognition (OCR) for bills, which cut manual data entry.",
+      "I designed deadlines that escalate on their own, so no approval can quietly stall.",
     ],
     result: "40% less manual effort",
     impact: [
-      { stat: "40%", detail: "reduction in manual effort via OCR bill capture" },
+      { stat: "40%", detail: "less manual effort, because bills are scanned" },
       { stat: "Multi-wallet", detail: "one RuPay card for meal, fuel, travel, reimbursement and more" },
       { stat: "Active SLAs", detail: "late approvals escalate automatically" },
     ],
@@ -118,17 +143,17 @@ export const caseStudies: CaseStudy[] = [
     tag: "Market & Go-to-market",
     title: "CITTAA: finding the opening in a crowded market",
     org: "CITTAA · Hyderabad · Internship",
-    hook: "Five competitors benchmarked. One opening: catch it early.",
+    hook: "Five competitors, one opening: catch it early. I compared them and took the target market to the founders.",
     problem:
-      "CITTAA sells mental-health support to workplaces and schools, with a voice-AI product alongside it. Amaha, YourDOST, Lissun, Wysa and Lyra Health were already in the market. Who should it sell to first, and what should it lead with?",
+      "CITTAA sells mental-health support to workplaces and schools, with a voice-AI product alongside it. Amaha, YourDOST, Lissun, Wysa and Lyra Health were already in the market. CITTAA had to pick who to sell to first and what to lead with.",
     actions: [
-      "Analysed India's workplace and school mental-health market, identified Hyderabad's global capability centres as the target segment and presented it to the founders.",
-      "Benchmarked the offerings and B2B sales channels of five competitors, identifying early detection as the differentiation opportunity.",
-      "Authored 3 client case studies on corporate deployments to support B2B sales of the employee assistance programme, and built a careers portal on React + Firebase.",
+      "I studied India's workplace and school mental-health market, picked Hyderabad's global capability centres as the target, and took that to the founders.",
+      "I compared what the five competitors offer and how they sell to businesses. The opening was early detection.",
+      "I wrote 3 client case studies on corporate deployments to help sell the employee assistance programme, and built a careers portal on React and Firebase.",
     ],
     result: "One clear position: early detection",
     impact: [
-      { stat: "5 rivals", detail: "benchmarked on offering and B2B sales channel" },
+      { stat: "5 rivals", detail: "compared on what they sell and how" },
       { stat: "3 case studies", detail: "written to support B2B sales" },
       { stat: "1 live portal", detail: "job board, applications and HR dashboard" },
     ],
@@ -136,6 +161,26 @@ export const caseStudies: CaseStudy[] = [
     accent: "sky",
   },
 ];
+
+/** What the SEL layer sits on, and the processes that run across it. */
+export const selLandscape = {
+  systems: [
+    { short: "ERP", name: "Enterprise resource planning" },
+    { short: "CRM", name: "Customer relationship management" },
+    { short: "SCM", name: "Supply chain management" },
+    { short: "WMS", name: "Warehouse management" },
+    { short: "TMS", name: "Transport management" },
+    { short: "HRMS", name: "Human resource management" },
+    { short: "VMS", name: "Vendor management" },
+    { short: "PLM", name: "Product lifecycle management" },
+  ],
+  processes: [
+    { short: "P2P", name: "Procure to pay" },
+    { short: "O2C", name: "Order to cash" },
+    { short: "H2R", name: "Hire to retire" },
+    { short: "R2R", name: "Record to report" },
+  ],
+};
 
 export interface Project {
   id: string;
@@ -155,7 +200,7 @@ export const projects: Project[] = [
     name: "PRAXIS",
     subtitle: "Retail analytics & supply-chain platform",
     description:
-      "Competitive analysis of legacy supply-chain tools, a PRD, and an MVP prioritised around one gap: replenishment visibility. Overstock risk down about 25%, decisions 35% faster. It has since grown to cover sales and CRM, with AI recommendations on churn, pricing and stock moves.",
+      "I compared legacy supply-chain tools. The gap was replenishment visibility, so I wrote the PRD and built the MVP around it. Overstock risk fell about 25% and decisions got 35% faster. It now covers sales and CRM too, with AI recommendations on churn, pricing and stock moves.",
     highlights: ["~25% lower overstock risk", "35% faster decisions", "PRD → RICE → MVP"],
     stack: ["React 18", "TypeScript", "Flask", "Pandas", "XGBoost"],
     github: "https://github.com/ShivKumard0/Praxis",
@@ -166,7 +211,7 @@ export const projects: Project[] = [
     name: "CapIntel",
     subtitle: "Company valuation in the browser",
     description:
-      "Interactive discounted cash flow valuation with live cost-of-capital and growth sliders, a sensitivity heatmap, a 5-year ratio engine that flags deteriorating metrics, live news sentiment, an AI analyst chat and one-click equity-research PDF reports.",
+      "The discounted cash flow valuation moves live with the growth and cost-of-capital sliders. A 5-year ratio engine flags what is slipping, and one click makes a research PDF. It has a sensitivity heatmap, live news sentiment and an AI analyst chat.",
     highlights: ["Live DCF sliders", "Sensitivity heatmap", "1-click PDF reports"],
     stack: ["Next.js 14", "TypeScript", "Zustand", "Framer Motion"],
     github: "https://github.com/ShivKumard0/CapIntel",
@@ -177,7 +222,7 @@ export const projects: Project[] = [
     name: "MINDMATE Monitor",
     subtitle: "My IEEE paper, running live at 1Hz",
     description:
-      "Streams 5 physiological sensors (EDA, HRV, EEG, BP, SpO₂) from a Raspberry Pi over WebSockets into a fused 0–100 Stress Score with adaptive, journal-anchored baselines and high-stress alerts.",
+      "A Raspberry Pi streams skin response, heart-rate variability, EEG, blood pressure and SpO₂ into one 0–100 Stress Score. The baseline adapts, and high stress raises an alert.",
     highlights: ["5-sensor fusion", "Research → product"],
     stack: ["FastAPI", "Next.js", "WebSockets", "Raspberry Pi"],
     github: "https://github.com/ShivKumard0/MINDMATE",
@@ -186,9 +231,9 @@ export const projects: Project[] = [
   {
     id: "vantage",
     name: "Vantage",
-    subtitle: "PMO intelligence dashboard",
+    subtitle: "Project-office dashboard",
     description:
-      "Stage-gate governance tracking, predictive risk scoring (probability × impact), team utilisation heatmaps and auto-generated executive status reports.",
+      "It tracks stage gates, scores predicted risk (probability × impact) and maps how loaded each team is. The executive status report writes itself.",
     highlights: ["Live demo", "Risk scoring"],
     stack: ["React 18", "Vite"],
     github: "https://github.com/ShivKumard0/Vantage",
@@ -200,7 +245,7 @@ export const projects: Project[] = [
     name: "Xeno",
     subtitle: "Retail marketing command centre",
     description:
-      "Multi-channel campaigns, automated customer journeys, at-risk segmentation, loyalty-liability tracking and an AI next-best-action panel with predicted ROI.",
+      "It runs multi-channel campaigns and automated journeys, flags at-risk customers and tracks loyalty liability. AI suggests a next move and predicts its ROI.",
     highlights: ["Live demo", "AI next-best-action"],
     stack: ["JavaScript"],
     github: "https://github.com/ShivKumard0/Xeno-Product-manager",
@@ -210,9 +255,9 @@ export const projects: Project[] = [
   {
     id: "mindmate-care",
     name: "MINDMATE Care",
-    subtitle: "Mental-health platform on MERN",
+    subtitle: "Mental-health platform",
     description:
-      "The app side of MINDMATE: portals for students, parents and counsellors, with counselling chat, resources and admin tools. Scoped from 20+ student interviews and tested with Jest and Selenium.",
+      "MINDMATE's app side, scoped from 20+ student interviews. Students, parents and counsellors get portals with counselling chat and resources. It has admin tools, plus Jest and Selenium tests.",
     highlights: ["Live demo", "20+ user interviews"],
     stack: ["MongoDB", "Express", "React", "Node"],
     github: "https://github.com/ShivKumard0/PHYSIOLOGICAL-FULLSTACK-APPLICATION",
@@ -224,7 +269,7 @@ export const projects: Project[] = [
     name: "konveyor",
     subtitle: "AI knowledge-transfer agent",
     description:
-      "Slack bot that onboards engineers: RAG over docs with citations, multi-turn memory, and a knowledge-gap analyser tracking per-domain confidence.",
+      "A Slack bot that onboards engineers. It answers from the docs and cites them, remembers the conversation and tracks where knowledge is thin.",
     highlights: ["Semantic Kernel", "Azure OpenAI"],
     stack: ["Azure", "Terraform", "Docker"],
     github: "https://github.com/ShivKumard0/konveyor",
@@ -233,9 +278,9 @@ export const projects: Project[] = [
   {
     id: "subcon",
     name: "Subcon Prototype",
-    subtitle: "18-stage workflow, clicked not typed",
+    subtitle: "An 18-stage workflow you can click",
     description:
-      "The L&T thinking as a clickable prototype: request → approval → picking → gate-out → return → BOM reconciliation, with 9 roles and maker-checker approvals. Plain HTML, no framework.",
+      "The L&T thinking as a prototype. It runs from request to bill-of-materials reconciliation, with 9 roles and maker-checker approvals. Plain HTML, no framework.",
     highlights: ["9 roles", "Maker-checker"],
     stack: ["HTML", "JS"],
     github: "https://github.com/ShivKumard0/SUBCONTRACTRING",
@@ -246,7 +291,7 @@ export const projects: Project[] = [
     name: "CITTAA Careers",
     subtitle: "A hiring platform for a mental-health startup",
     description:
-      "End-to-end recruitment portal: job board with deadline and auto-archive logic, candidate profiles that pre-fill applications, an HR dashboard with applicant tracking, interview scheduling and automated email notifications.",
+      "Job posts have deadlines and archive themselves. A candidate's profile pre-fills the application. HR tracks applicants and schedules interviews from a dashboard, and the email notifications go out automatically.",
     highlights: ["Live site", "HR + candidate flows"],
     stack: ["React 18", "Vite", "Firebase", "EmailJS"],
     live: "https://cittaa-d3702.web.app",
@@ -255,11 +300,13 @@ export const projects: Project[] = [
 ];
 
 export const research = {
+  heading: "Research",
+  published: "Published in IEEE Xplore",
   title: "AI-Driven Real-Time Stress Prediction using Multimodal Physiological Signals",
-  venue: "IEEE ICSCSS 2025 · Published in IEEE Xplore",
+  venue: "2025 IEEE International Conference on Sustainable Computing and Smart Systems (ICSCSS)",
   patent: "Now the basis of a patent filing",
   summary:
-    "Fused HRV, EDA, EEG, SpO₂ and BP into a baseline-normalised Stress Score with adaptive sensor weighting for real-time stress detection.",
+    "The paper's model reads five body signals against a baseline and adapts how much each sensor counts. Out comes one real-time Stress Score.",
   github: "https://github.com/ShivKumard0/Stress_Score-ICSCSS",
 };
 
@@ -278,9 +325,10 @@ export const timeline: TimelineItem[] = [
     org: "OpenDhi, Hyderabad",
     type: "work",
     points: [
-      "Market research, requirements, use cases and test cases for OpenDhi's SaaS platforms, across finance, HR, supply chain, procurement and product lifecycle.",
-      "Developed marketing strategy; authored the master research document \"Best Practices of AI in Marketing\".",
-      "Managed multi-channel marketing and web requests in Agile sprints (GA4, GSC, GTM), contributing to ₹30L in monthly recurring revenue.",
+      "I redesigned L&T's sub-contracting flow, drove the build of an expense platform with RBL Bank, and was a major contributor to SEL.",
+      "I research the market and write requirements, use cases and test cases for OpenDhi's SaaS in finance, HR, supply chain, procurement and product lifecycle.",
+      "I developed marketing strategy and wrote the master research document \"Best Practices of AI in Marketing\".",
+      "I ran multi-channel marketing and web requests in Agile sprints, with GA4, Search Console and Tag Manager. They contributed to ₹30L in monthly recurring revenue.",
     ],
   },
   {
@@ -289,9 +337,9 @@ export const timeline: TimelineItem[] = [
     org: "CITTAA, Hyderabad",
     type: "work",
     points: [
-      "Analysed India's workplace & school mental-health market for a voice-AI product, identified Hyderabad's global capability centres as the target segment and presented to the founders.",
-      "Benchmarked Amaha, YourDOST, Lissun, Wysa and Lyra Health and positioned early detection as CITTAA's differentiator.",
-      "Authored 3 client case studies supporting B2B sales of the employee assistance programme.",
+      "I studied India's workplace and school mental-health market for a voice-AI product and showed the founders who to target: Hyderabad's global capability centres.",
+      "I compared Amaha, YourDOST, Lissun, Wysa and Lyra Health, and positioned early detection as what sets CITTAA apart.",
+      "I also wrote 3 client case studies for B2B sales and built the careers portal.",
     ],
   },
   {
@@ -300,9 +348,9 @@ export const timeline: TimelineItem[] = [
     org: "Vellore Institute of Technology, Chennai",
     type: "education",
     points: [
-      "Published IEEE researcher and patent filer by final year.",
-      "Vice President, IEEE Robotics & Automation Society: led 8+ members, ran 18+ events, head-organised RASCADE international hackathon (200+ participants).",
-      "Vice President, HackClub VIT: head-organised HackNight 25, a national hackathon with 500+ participants.",
+      "An IEEE paper and a patent filing by final year.",
+      "Vice President, IEEE Robotics & Automation Society. I led 8+ members, ran 18+ events and head-organised RASCADE, a 200+ person international hackathon.",
+      "Vice President, HackClub VIT. I head-organised HackNight\u00a0'25, a 500+ person national hackathon.",
       "Mentor, IEEE YESIST12 2024: 3 finalist teams.",
     ],
   },
@@ -347,12 +395,12 @@ export const skillGroups = [
 export const galleryPhotos: { src: string; caption: string; tag: string; tall?: boolean }[] = [
   { src: "/gallery/event-01.jpg", caption: "Hosting from the VIT Chennai podium, IEEE RAS session", tag: "STAGE" },
   { src: "/gallery/event-03.jpg", caption: "RASCADE hackathon floor, full house under the IEEE RAS banner", tag: "RASCADE" },
-  { src: "/gallery/event-07.jpg", caption: "On the floor at HackNight '25", tag: "HACKNIGHT", tall: true },
-  { src: "/gallery/event-05.jpg", caption: "Packed auditorium at HackNight '25, Hack Club VIT Chennai", tag: "HACKNIGHT" },
-  { src: "/gallery/event-02.jpg", caption: "Running the show at RASCADE, IEEE RAS hackathon", tag: "RASCADE" },
+  { src: "/gallery/event-07.jpg", caption: "On the floor at HackNight\u00a0'25", tag: "HACKNIGHT", tall: true },
+  { src: "/gallery/event-05.jpg", caption: "Packed auditorium at HackNight\u00a0'25, Hack Club VIT Chennai", tag: "HACKNIGHT" },
+  { src: "/gallery/event-02.jpg", caption: "Running the show at RASCADE, IEEE RAS hackathon", tag: "RASCADE", tall: true },
   { src: "/gallery/event-04.jpg", caption: "RASCADE closing, organisers and volunteers on stage", tag: "RASCADE" },
   { src: "/gallery/event-09.jpg", caption: "Hack Club VIT Chennai crew under the h. marquee", tag: "HACKNIGHT" },
-  { src: "/gallery/event-08.jpg", caption: "The team behind HackNight '25", tag: "HACKNIGHT" },
+  { src: "/gallery/event-08.jpg", caption: "The team behind HackNight\u00a0'25", tag: "HACKNIGHT" },
   { src: "/gallery/event-10.jpg", caption: "IEEE Robotics & Automation Society core team", tag: "IEEE" },
 ];
 
@@ -383,3 +431,46 @@ export const howIThink = [
     text: "On L&T that meant 40% better process efficiency and 35% less wastage and reconciliation effort. I want the number agreed before the build starts, so we know what to check after.",
   },
 ];
+
+export const faqs = [
+  {
+    q: "Why product, after business analysis",
+    a: "I already do the first half of the job: discovery, process mapping, specs and user testing. I want to own the rest, from the roadmap and its trade-offs to the metric that says it worked.",
+  },
+  {
+    q: "The team I'm looking for",
+    a: "A B2B SaaS or fintech product team where an APM or junior PM owns one surface from discovery to delivery, with a senior PM to learn from. The quality of the problems matters more to me than the size of the logo.",
+  },
+  {
+    q: "What I've already done",
+    a: "I've written requirements for ERP, CRM and supply-chain work with clients like L&T and RBL Bank, shown proofs of concept to CXOs, and seen what happens to a spec once people start testing it. I also build, so my PRDs come with working prototypes.",
+  },
+  {
+    q: "Where I am, and where I'd work",
+    a: "I'm at OpenDhi in Hyderabad now. I'm open to roles anywhere in India and to remote-first teams.",
+  },
+];
+
+/** A sample request, the way it arrives and the part worth keeping. */
+export const request = {
+  before: "Hi, as discussed, we basically need some sort of dashboard ASAP so",
+  kept: "the store team can see what is still out before month end.",
+  after: "The store team can see what is still out before month end.",
+};
+
+/** The one-minute version. `id` is the section each line of work leads to. */
+export const minute = {
+  work: [
+    { id: "case-sel", name: "SEL", line: "One layer over eight kinds of enterprise system", result: "Up to 40% lower cost, estimated" },
+    { id: "case-lnt", name: "L&T", line: "Sub-contracting, end to end", result: "40% better process efficiency" },
+    { id: "case-onc", name: "ONC", line: "Expenses with RBL Bank", result: "40% less manual effort" },
+    { id: "case-cittaa", name: "CITTAA", line: "Five competitors compared", result: "One clear position: early detection" },
+  ],
+  also: [
+    "IEEE paper, now the basis of a patent filing",
+    "Nine projects I built",
+    "HackNight\u00a0'25, a 500+ person hackathon I head-organised",
+    "Looking for a B2B SaaS or fintech team",
+  ],
+  open: "Open to Product, Analyst and Business Analyst roles, anywhere in India.",
+};

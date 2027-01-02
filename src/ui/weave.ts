@@ -1,4 +1,6 @@
 // Drawing kit for every textile on the site. Text never sits directly on cloth.
+import { KEEP } from "./revive";
+
 export const DYE = {
   lac: "#e0467f",
   sky: "#3f93e6",
@@ -27,7 +29,7 @@ export function fit(canvas: HTMLCanvasElement) {
   const ratio = Math.min(2, window.devicePixelRatio || 1);
   canvas.width = Math.round(width * ratio);
   canvas.height = Math.round(height * ratio);
-  const ctx = canvas.getContext("2d");
+  const ctx = canvas.getContext("2d", KEEP);
   ctx?.scale(ratio, ratio);
   return { ctx, width, height };
 }

@@ -1,0 +1,309 @@
+/*
+ * How things answer the hand: red thread, on the elements' own ::before and ::after. sew.ts says where it
+ * starts (data-line, data-ring, data-sew). Every rule begins with html, because index.css comes after this file.
+ * Red is your hand. Turmeric keeps its meaning: you are here.
+ */
+@property --sew {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+:root,
+.on-cotton {
+  --seam: #e0467f;
+}
+.on-lac,
+#top button.absolute,
+.photo {
+  --seam: #ffa3c5;
+}
+.sewn:not(.sewn-plain) {
+  --seam: #a81b58;
+}
+
+/* ── A seam under words, and the needle that leads it ── */
+html [data-line] {
+  position: relative;
+}
+html [data-line]::after {
+  content: "";
+  position: absolute;
+  left: var(--ux);
+  top: var(--uy);
+  width: var(--uw);
+  height: 4px;
+  border-radius: 2px;
+  background:
+    repeating-linear-gradient(115deg, rgb(0 0 0 / 0.26) 0 1.5px, transparent 1.5px 5px),
+    linear-gradient(rgb(255 255 255 / 0.34) 0 1px, transparent 1px 3px, rgb(0 0 0 / 0.2) 3px),
+    var(--seam);
+  transform: scaleX(0);
+  transform-origin: var(--ox, 0) 50%;
+  transition: transform 140ms ease-in;
+  pointer-events: none;
+}
+html [data-line][data-sew]::after {
+  transform: none;
+  transition: transform var(--time) cubic-bezier(0.22, 1, 0.36, 1);
+}
+html [data-line][data-sew]:active::after,
+html :is(a, button):active [data-line][data-sew]::after {
+  transform: scaleX(var(--tug));
+  transition-duration: 90ms;
+}
+html [data-line]::before {
+  content: "";
+  position: absolute;
+  left: var(--ux);
+  top: calc(var(--uy) - 3px);
+  width: 30px;
+  height: 10px;
+  opacity: 0;
+  background: var(--needle); /* drawn in tools.ts */
+  scale: var(--flip) 1;
+  transform-origin: 0 50%;
+  pointer-events: none;
+}
+html [data-line][data-sew]::before {
+  opacity: 1;
+  animation:
+    sew-go var(--time) cubic-bezier(0.22, 1, 0.36, 1) both,
+    var(--end, sew-in) 100ms var(--time) ease-out forwards;
+}
+/* It stays, pointing up and out: this one leaves the page. */
+html [data-line][data-sew="out"]::before {
+  --end: sew-out;
+}
+@keyframes sew-go {
+  from {
+    translate: var(--nx) 0;
+  }
+  to {
+    translate: var(--fx) 0;
+  }
+}
+@keyframes sew-in {
+  to {
+    transform: translateY(4px);
+    opacity: 0;
+  }
+}
+@keyframes sew-out {
+  to {
+    transform: translateX(4px) rotate(-45deg) scale(0.8);
+  }
+}
+/* One thing thickens at a time. */
+html .link[data-sew]:is(:hover, :active, :focus-visible) {
+  text-decoration-thickness: 2px;
+}
+html .decoration-lime[data-sew]:is(:not(.underline), [data-line="thin"]) {
+  text-decoration-line: none;
+}
+/* In the header, beside the turmeric line that says where you are. The list has a tag for that, and no room. */
+html .underline[data-line=""]::before,
+html .underline[data-line=""]::after {
+  margin-top: 4px;
+}
+
+/* Two lines of words close together: a thinner thread, nearer to the words it belongs to. */
+html [data-line="thin"]::after {
+  height: 3px;
+  margin-top: -0.5px;
+}
+
+/* ── Questions: the sign turns over in the hand ── */
+html .faq-list summary svg {
+  transition:
+    transform 320ms cubic-bezier(0.34, 1.7, 0.5, 1),
+    stroke 120ms;
+}
+html .faq-list summary:is(:hover, :focus-visible) svg {
+  stroke: var(--seam);
+}
+
+/* ── A stitch that runs round from where the pointer came in ── */
+html [data-ring]::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 2.5px dashed var(--seam);
+  clip-path: circle(calc(var(--sew) * var(--far, 0px)) at var(--mx) var(--my));
+  transition:
+    --sew 200ms cubic-bezier(0.3, 0.1, 0.3, 1),
+    transform 260ms cubic-bezier(0.34, 1.7, 0.5, 1);
+  pointer-events: none;
+}
+html [data-ring][data-sew]::before {
+  --sew: 1;
+  transition-duration: 380ms, 260ms;
+}
+html [data-ring]:active:not(:disabled, [aria-disabled="true"])::before {
+  transform: scale(var(--sx, 0.965), var(--sy, 0.864)); /* --sx and --sy: main.tsx */
+  transition-duration: 380ms, 90ms;
+}
+html .sewn[data-ring]::after {
+  transition:
+    transform var(--pull),
+    opacity 90ms;
+}
+html .sewn[data-sew]::after {
+  opacity: 0;
+}
+html .photo[data-ring]::before {
+  inset: 10px;
+  z-index: 1;
+  border-width: 3px;
+}
+html .photo[data-ring]:active::before {
+  transform: scale(0.985);
+}
+
+/* ── Search ── */
+html #command-list [role="option"] {
+  position: relative;
+}
+html #command-list [role="option"]::before {
+  content: "";
+  position: absolute;
+  inset: 4px auto 4px 0;
+  width: 4px;
+  border-radius: 2px;
+  background: var(--seam);
+  transform: scaleY(0);
+  transition: transform 120ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+html #command-list [aria-selected="true"]::before {
+  transform: none;
+}
+html :is(input, textarea) {
+  caret-color: #e0467f;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Let go, a button comes back up like something on a spring. */
+  @media (hover: hover) {
+    html .sewn:hover:not(:active) {
+      transition:
+        transform 260ms cubic-bezier(0.34, 1.7, 0.5, 1),
+        box-shadow 260ms cubic-bezier(0.34, 1.7, 0.5, 1);
+    }
+    html .faq-list summary:hover svg {
+      transform: rotate(180deg) scale(1.35);
+    }
+    html #jump-panel .group:hover [data-scrap] {
+      transform: scaleY(1.14);
+    }
+  }
+  html .faq-list summary:active svg {
+    transform: rotate(180deg) scale(0.9);
+    transition-duration: 90ms;
+  }
+  html #top button.absolute:active {
+    transform: translateY(2px);
+    transition-duration: 80ms;
+  }
+  html header button[aria-expanded="false"]:active svg {
+    transform: translateY(4px);
+    transition-duration: 90ms;
+  }
+  html #jump-panel [data-scrap] {
+    transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  html #jump-panel .group:active [data-scrap] {
+    transform: scaleY(0.9);
+    transition-duration: 60ms;
+  }
+
+  /* ── A message is sewn down along its foot ── */
+  html #root > [role="status"] > div::after {
+    content: "";
+    position: absolute;
+    inset: auto 10px 5px;
+    border-bottom: 2px dashed #e0467f;
+    animation: sew-foot 420ms 160ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+  @keyframes sew-foot {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+}
+
+/* Whole at once, and no needle. */
+@media (prefers-reduced-motion: reduce), (forced-colors: active) {
+  html [data-line]::before {
+    content: none;
+  }
+}
+/* Here the system picks the colours and drops the twist, so the seam is a plain line in the colour of links. */
+@media (forced-colors: active) {
+  html [data-line]::after {
+    background: LinkText;
+  }
+}
+
+/* ── What you copied, hanging from the pointer ── */
+html .in-hand {
+  position: fixed;
+  z-index: 96;
+  inset: 0 auto auto 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: visible;
+  background: none;
+  pointer-events: none;
+  will-change: transform;
+}
+.in-hand i {
+  position: absolute;
+  z-index: 1;
+  left: -1.2px;
+  width: 2.4px;
+  height: calc(var(--l) + 4px);
+  background: #e0467f;
+  box-shadow: 0 0 0 0.6px #6d1236;
+  transform-origin: top;
+}
+.in-hand i::after {
+  content: "";
+  position: absolute;
+  left: -2.3px;
+  bottom: -3px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: inherit;
+  box-shadow: inherit;
+}
+.in-hand b {
+  position: absolute;
+  top: var(--l);
+  left: 0;
+  height: 34px;
+  transform: translateX(-50%);
+  color: #1b2160;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 35px;
+  white-space: nowrap;
+  filter: drop-shadow(0 2px rgb(10 11 48 / 0.3));
+}
+.in-hand span {
+  clip-path: polygon(calc(100% - 5px) 0, 100% 12%, calc(100% - 5px) 25%, 100% 38%, calc(100% - 5px) 50%, 100% 62%, calc(100% - 5px) 75%, 100% 88%, calc(100% - 5px) 100%, 5px 100%, 0 88%, 5px 75%, 0 62%, 5px 50%, 0 38%, 5px 25%, 0 12%, 5px 0);
+  position: relative;
+  display: block;
+  height: 34px;
+  padding: 0 16px;
+  background: #f7f5ee;
+}
+.in-hand span::after {
+  content: "";
+  position: absolute;
+  inset: 4px 8px;
+  border: 1.5px dashed #e0467f;
+}

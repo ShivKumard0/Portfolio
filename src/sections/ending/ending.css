@@ -1,0 +1,804 @@
+/* What the visitor's words leave of the creases. Registered, so that it can fade by itself. */
+@property --flat {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
+/* How far the hand has pressed the paper flat. */
+@property --spread {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+/* The last section: the letter, his photo, and the cloth behind him. */
+.end {
+  /* Where a jump to this section stops: under the header and its woven strip. */
+  --head: 72px;
+  --strip: 30px;
+  --pad: 16px 14px;
+  --h: 32px/34px;
+  --p: 16px/22px;
+  --g1: 4px;
+  --g2: 10px;
+  --g3: 10px;
+  --g4: 3px;
+  --row: 44px;
+  --mess-row: 32px;
+  --pv: 4px;
+  --ph: 12px;
+  --write: 17px;
+  --line: 7px;
+  --mess-line: 2px;
+  --button: 50px;
+  --links: 15px;
+  --crease: 1;
+  --faint: 1;
+  transition: --flat 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  /* Hidden alone could still be scrolled, by the browser chasing the caret. */
+  overflow: clip;
+}
+.end-stage {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: calc(100vh - var(--head) - var(--strip));
+  min-height: calc(100svh - var(--head) - var(--strip));
+  padding-top: 146px;
+}
+.end-strip {
+  position: relative;
+  z-index: 6;
+  height: var(--strip);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #12164a;
+  font-size: 14px;
+  line-height: 1;
+}
+.end-card {
+  position: relative;
+  z-index: 6;
+  width: min(640px, 100% - 24px);
+  margin-inline: auto;
+  padding: var(--pad);
+  background: #fff;
+  box-shadow: 0 18px 40px -14px rgb(6 8 40 / 0.8);
+}
+.end-card::after {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1.5px dashed rgb(var(--ink) / 0.5);
+  pointer-events: none;
+}
+.end-card h2 {
+  font: 700 var(--h) "Anek Latin", "Anek stand-in", Mukta, sans-serif;
+  font-stretch: 116%;
+  letter-spacing: -0.018em;
+}
+.end-card h2 + p {
+  margin: var(--g1) 0 var(--g2);
+  font: 400 var(--p) Mukta, "Mukta stand-in", system-ui, sans-serif;
+  color: rgb(var(--ink-dim));
+}
+
+@media (max-width: 1023px) and (max-height: 740px) {
+  .end {
+    --strip: 26px;
+    --pad: 11px 14px 9px;
+    --h: 28px/30px;
+    --g1: 2px;
+    --g2: 7px;
+    --g3: 8px;
+    --g4: 0px;
+    --mess-row: 30px;
+    --pv: 0px;
+    --ph: 12px;
+    --button: 48px;
+  }
+}
+@media (min-width: 1024px) {
+  .end {
+    --strip: 40px;
+    --pad: 30px 36px;
+    --h: 44px/46px;
+    --p: 17px/25px;
+    --g1: 6px;
+    --g2: 14px;
+    --g3: 14px;
+    --g4: 8px;
+    --mess-row: 44px;
+    --pv: 10px;
+    --ph: 20px;
+    --write: 20px;
+    --mess-line: 5px;
+    --links: 17px;
+  }
+  .end-stage {
+    min-height: max(500px, calc(100svh - var(--head) - var(--strip)));
+    justify-content: center;
+    padding: 9px 0 0;
+  }
+  .end-card {
+    width: 640px;
+    margin-inline: max(48px, calc((100% - var(--wrap)) / 2)) auto;
+  }
+  .end-card::after {
+    inset: 8px;
+  }
+  .end-strip {
+    font-size: 16px;
+  }
+}
+@media (min-width: 1024px) and (max-height: 679px) {
+  .end {
+    --pad: 20px 36px;
+    --h: 38px/40px;
+    --p: 16px/23px;
+    --g1: 4px;
+    --g2: 10px;
+    --g3: 10px;
+    --g4: 4px;
+    --pv: 4px;
+    --ph: 20px;
+    --button: 48px;
+  }
+}
+@media (min-width: 1024px) and (min-height: 811px) {
+  .end {
+    --pad: 40px 36px 34px;
+    --h: 54px/56px;
+    --p: 18px/27px;
+    --g1: 10px;
+    --g2: 20px;
+    --g3: 20px;
+    --g4: 12px;
+    --row: 48px;
+    --mess-row: 48px;
+    --line: 9px;
+    --mess-line: 7px;
+    --button: 54px;
+  }
+}
+/* A very wide window: the whole card is 15% larger. */
+@media (min-width: 1800px) and (min-height: 880px) {
+  .end {
+    --pad: 44px 42px 38px;
+    --h: 62px/64px;
+    --p: 21px/31px;
+    --g2: 22px;
+    --g3: 22px;
+    --row: 54px;
+    --mess-row: 54px;
+    --pv: 12px;
+    --ph: 23px;
+    --write: 23px;
+    --line: 10px;
+    --mess-line: 8px;
+    --button: 62px;
+    --links: 19px;
+  }
+  .end-card {
+    width: 736px;
+  }
+  .end-buttons .sewn {
+    font-size: 20px;
+  }
+  .end-email {
+    font-size: 21px;
+  }
+}
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .end {
+    --write: 18px;
+    --pv: 4px;
+  --ph: 16px;
+  }
+  .end-card {
+    width: 500px;
+    padding-inline: 26px;
+  }
+}
+
+/* ── the cloths and the man ── */
+.end-cloth,
+.end-sheet,
+.end-gap,
+.end-photo,
+.end-pocket,
+.end-tag {
+  position: absolute;
+  pointer-events: none;
+}
+.end-cloth {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.end-sheet {
+  z-index: 1;
+}
+/* Reached before they were woven. They come in together, after the paper has landed. */
+canvas.end-cloth,
+.end-sheet {
+  transition: opacity 0.2s;
+}
+.end[data-bare] :is(canvas.end-cloth, .end-sheet) {
+  opacity: 0;
+  transition: none;
+}
+.end-gap {
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  fill: none;
+}
+/* A layer of its own, so nothing that moves behind it makes the browser redraw it. */
+.end-photo {
+  z-index: 2;
+  will-change: transform;
+  max-width: none;
+}
+.end-pocket {
+  z-index: 4;
+  will-change: transform;
+  clip-path: polygon(59.21% 89.98%, 77.53% 90.6%, 77.53% 100%, 59.21% 100%);
+}
+.end-tag {
+  z-index: 5;
+  transition: opacity 0.2s;
+}
+.end-tag > span {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  padding: 7px 20px 5px;
+  background: #f7f5ee;
+  color: #1b2160;
+  box-shadow: 0 3px 8px -2px rgb(6 8 40 / 0.6);
+  font: 700 18px/23px "Anek Latin", "Anek stand-in", sans-serif;
+  text-align: center;
+  white-space: nowrap;
+}
+.end-tag > span > span {
+  display: block;
+}
+/* Sewn on at both ends, over its edge and into the cloth. */
+.end-tag > span::before,
+.end-tag > span::after {
+  content: "";
+  position: absolute;
+  top: 10px;
+  bottom: 10px;
+  left: -5px;
+  width: 13px;
+  background: linear-gradient(#e0467f, #e0467f) 0 0 / 100% 3px no-repeat, linear-gradient(#e0467f, #e0467f) 0 100% / 100% 3px no-repeat;
+}
+.end-tag > span::after {
+  left: auto;
+  right: -5px;
+}
+@media (max-width: 1023px) {
+  .end-tag > span {
+    padding: 5px 9px 3px;
+    font-size: 14px;
+    line-height: 17px;
+    font-stretch: 92%;
+  }
+  .end-tag > span::before,
+  .end-tag > span::after {
+    top: 7px;
+    bottom: 7px;
+    left: -4px;
+    width: 9px;
+  }
+  .end-tag > span::after {
+    left: auto;
+    right: -4px;
+  }
+}
+
+/* ── the letter ── */
+.end-slot {
+  position: relative;
+  height: calc(var(--row) * 2 + var(--mess-row) * 2 + var(--pv) * 2);
+}
+.end-paper {
+  position: absolute;
+  inset: 0;
+  padding: var(--pv) var(--ph);
+  background: #fcfaf2;
+  color: rgb(27 33 96);
+  font: 500 var(--write) / var(--row) Mukta, "Mukta stand-in", system-ui, sans-serif;
+  text-align: left;
+}
+.end-slot > .end-paper {
+  background: none;
+}
+/* Crushed paper stands a little off the card, so its shadow is longer. */
+.end-leaf {
+  position: absolute;
+  inset: 0;
+  filter: drop-shadow(0 0 0.7px rgb(27 33 96 / 0.5)) drop-shadow(0 calc(2px + var(--flat) * 4px) calc(2px + var(--flat) * 3px) rgb(6 8 40 / 0.3));
+  pointer-events: none;
+}
+.end-leaf > i {
+  position: absolute;
+  inset: 0;
+  background: #fcfaf2;
+}
+/* The paper from the landing page: in the air the card has no letter yet. */
+.end-ball {
+  position: absolute;
+  z-index: 7;
+  max-width: none;
+  pointer-events: none;
+  will-change: transform;
+}
+.end[data-flight="air"] .end-slot > .end-paper {
+  opacity: 0;
+}
+/* The same shadow as the sheet has at rest, but outside the outline that is still growing. */
+.end[data-flight="open"] .end-slot {
+  filter: drop-shadow(0 0 0.7px rgb(27 33 96 / 0.5)) drop-shadow(0 6px 5px rgb(6 8 40 / 0.3));
+}
+.end[data-flight="open"] .end-leaf {
+  filter: none;
+}
+/* Apart from the ball, because the ball turns and its shadow does not. */
+.end-ball-shade {
+  position: absolute;
+  z-index: 7;
+  pointer-events: none;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(10 7 34) 52%, rgb(10 7 34 / 0.45) 78%, rgb(10 7 34 / 0));
+  will-change: transform, opacity;
+}
+/* The sides of a sheet that is not flat yet. */
+.end-flaps {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgb(42 42 74 / 0.2), rgb(42 42 74 / 0.04) 32%, transparent 34% 65%, rgb(42 42 74 / 0.08) 67%, rgb(42 42 74 / 0.3));
+}
+.end-flaps[data-which="ends"] {
+  background: linear-gradient(rgb(42 42 74 / 0.1), transparent 34% 62%, rgb(42 42 74 / 0.24));
+}
+/* Half as deep behind the blanks as on the paper that folds, so that every word is easy to read. */
+.end-leaf .end-creases {
+  --crease: 0.5;
+  opacity: calc(var(--crease) * var(--level, 1));
+}
+.end-light {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 30%;
+  visibility: hidden;
+  background: linear-gradient(100deg, rgb(27 33 96 / 0) 4%, rgb(27 33 96 / 0.09) 30%, #fff 46% 54%, rgb(27 33 96 / 0.09) 70%, rgb(27 33 96 / 0) 96%);
+}
+.end-creases {
+  position: absolute;
+  inset: 0;
+  background: var(--creases, none) 0 0 / 100% 100%;
+  opacity: calc(var(--crease) * var(--flat, 1));
+  pointer-events: none;
+}
+.end-creases-maker {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+}
+.end-row {
+  position: relative;
+  z-index: 0;
+  display: flex;
+  gap: 8px;
+  height: var(--row);
+  white-space: nowrap;
+}
+.end-blank {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-weight: 600;
+}
+.end-paper input,
+.end-paper select,
+.end-paper textarea {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: var(--row);
+  margin: 0;
+  padding: 0 4px;
+  border: 0;
+  border-radius: 0;
+  outline: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+}
+.end-paper :is(input, textarea)::placeholder,
+.end-paper select[data-empty] {
+  /* Dark enough to read over the deepest crease. */
+  color: rgb(50 56 118);
+  font-weight: 400;
+  opacity: 1;
+}
+.end-paper option {
+  color: rgb(27 33 96);
+  background: #fff;
+}
+.end-paper select {
+  padding-right: 30px;
+  cursor: pointer;
+  text-overflow: ellipsis;
+}
+/* A typed blank in the printed copy sits exactly where the field had it. */
+.end-fly .end-blank {
+  padding-inline: 4px;
+}
+.end-paper input:-webkit-autofill {
+  -webkit-text-fill-color: rgb(27 33 96);
+  transition: background-color 99999s;
+}
+.end-blank:focus-within {
+  background: rgb(63 147 230 / 0.16);
+  box-shadow: inset 0 0 0 2px rgb(22 90 172);
+}
+.end-mess:focus-within::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 2px -8px 0;
+  background: rgb(63 147 230 / 0.16);
+  box-shadow: inset 0 0 0 2px rgb(22 90 172);
+}
+.end-chevron {
+  position: absolute;
+  right: 8px;
+  top: calc(50% - 4px);
+  width: 14px;
+  height: 9px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  pointer-events: none;
+}
+.end-mess {
+  display: block;
+  height: calc(var(--mess-row) * 2);
+  line-height: var(--mess-row);
+}
+.end-mess label {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translateY(calc(var(--up, 0px) * -1));
+  clip-path: inset(var(--up, 0px) 0 0);
+}
+.end-mess[data-scrolled] .end-mess-1 {
+  left: 0;
+}
+.end-paper .end-mess textarea,
+.end-mess-text {
+  display: block;
+  height: calc(var(--mess-row) * 2);
+  padding: 0;
+  overflow: hidden auto;
+  resize: none;
+  line-height: var(--mess-row);
+  text-indent: var(--mess-in, 5em);
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  scrollbar-width: none;
+}
+.end-mess-text {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  font-weight: 600;
+}
+.end-mess textarea + .end-mess-text {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.end-mess textarea:focus + .end-mess-text {
+  visibility: hidden;
+}
+/* Nothing to scroll until it is being written in, so a swipe or a wheel over it moves the page. */
+.end-paper .end-mess textarea:not(:focus) {
+  overflow: hidden;
+  color: transparent;
+}
+.end-stitch {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: var(--line);
+  height: 3px;
+  /* Behind the words: some scripts hang letters below the line. */
+  z-index: -1;
+  pointer-events: none;
+}
+.end-mess-1 {
+  left: var(--mess-in, 5em);
+  bottom: calc(var(--mess-row) + var(--mess-line));
+}
+.end-mess-2 {
+  bottom: var(--mess-line);
+}
+.end-stitch::before,
+.end-stitch > i {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.end-stitch::before {
+  background: repeating-linear-gradient(90deg, rgb(27 33 96 / 0.38) 0 10px, transparent 10px 16px);
+  background-size: 100% 2px;
+  background-repeat: no-repeat;
+  opacity: var(--faint);
+}
+.end-stitch > i {
+  background: linear-gradient(#ee6a9a, #d63a73 55%, #a52456);
+  clip-path: inset(0 calc((1 - var(--sewn, 0)) * 100%) 0 0);
+}
+.end-stitch[data-back] > i {
+  clip-path: inset(0 0 0 calc((1 - var(--sewn, 0)) * 100%));
+}
+.end-stitch-run {
+  -webkit-mask: repeating-linear-gradient(90deg, #000 0 10px, transparent 10px 16px);
+  mask: repeating-linear-gradient(90deg, #000 0 10px, transparent 10px 16px);
+}
+.end-stitch-full {
+  transition: opacity 0.2s;
+}
+
+/* ── what is left in its place ── */
+.end-after {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 0 20px;
+  border: 1.5px dashed rgb(27 33 96 / 0.55);
+}
+.end-after b {
+  font: 700 24px/28px "Anek Latin", "Anek stand-in", sans-serif;
+}
+.end-after p {
+  margin: 4px 0 2px;
+  font-size: 17px;
+  line-height: 25px;
+  color: rgb(var(--ink-dim));
+  text-wrap: balance;
+}
+.end-after textarea {
+  flex: 1;
+  width: 100%;
+  margin-top: 8px;
+  padding: 4px 8px;
+  border: 1.5px solid rgb(27 33 96 / 0.6);
+  background: #fff;
+  color: inherit;
+  font: 500 16px/22px Mukta, system-ui, sans-serif;
+  resize: none;
+}
+@media (max-width: 1023px) {
+  .end-after {
+    padding: 0 12px;
+  }
+  .end-after b {
+    font-size: 20px;
+    line-height: 24px;
+  }
+  .end-after p {
+    font-size: 16px;
+    line-height: 21px;
+    margin-bottom: 0;
+  }
+}
+.end-text-button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+/* ── buttons and links ── */
+.end-buttons {
+  display: flex;
+  gap: 10px;
+  margin: var(--g3) 0 var(--g4);
+}
+.end-buttons .sewn {
+  min-height: var(--button);
+  padding-inline: 14px;
+  font-size: 16px;
+  white-space: nowrap;
+}
+.end-buttons .sewn > span {
+  display: grid;
+  justify-items: center;
+}
+.end-buttons .sewn > span > * {
+  grid-area: 1 / 1;
+}
+@media (min-width: 1024px) {
+  .end-buttons {
+    gap: 12px;
+  }
+  .end-buttons .sewn {
+    padding-inline: 26px;
+    font-size: 18px;
+  }
+}
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .end-buttons .sewn {
+    padding-inline: 20px;
+  }
+}
+.end-links {
+  display: flex;
+  align-items: center;
+  column-gap: 26px;
+  min-height: 44px;
+  font-size: var(--links);
+  line-height: 20px;
+}
+.end-links > * {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  white-space: nowrap;
+}
+.end-links a,
+.end-links button {
+  display: inline-flex;
+  align-items: center;
+  min-width: 44px;
+  min-height: 44px;
+}
+.end-email {
+  font-size: 18px;
+  font-weight: 700;
+}
+@media (max-width: 1023px) {
+  .end-links {
+    column-gap: 18px;
+  }
+  .end-links:last-child {
+    justify-content: space-between;
+    column-gap: 8px;
+    max-width: 350px;
+  }
+  .end-email {
+    font-size: 17px;
+  }
+}
+
+/* ── the letter, folding ── */
+.end-fly {
+  position: absolute;
+  visibility: hidden;
+  pointer-events: none;
+  transform-origin: 50% 25%;
+}
+.end-3d {
+  position: absolute;
+  inset: 0;
+  perspective: 1200px;
+  perspective-origin: 50% 30%;
+}
+.end-turn {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+.end-third,
+.end-half {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 33.334%;
+  transform-style: preserve-3d;
+}
+.end-half {
+  left: 33.333%;
+  bottom: auto;
+  height: 50%;
+  background: linear-gradient(rgb(27 33 96 / 0) 30%, rgb(27 33 96 / 0.13)), #fcfaf2;
+  box-shadow: 0 0 0 1px rgb(27 33 96 / 0.2);
+}
+/* Six sheets thick, once the lower half is folded up over this one. */
+.end-half:first-child {
+  box-shadow: 0 0 0 1px rgb(27 33 96 / 0.2), 0 2px 0 #e3dfd0, 0 3px 0 rgb(27 33 96 / 0.35), 0 4px 0 #ece8da, 0 8px 9px rgb(6 8 40 / 0.3);
+}
+.end-face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  backface-visibility: hidden;
+  background: #fcfaf2;
+}
+.end-face[data-blank] {
+  transform: rotateY(180deg);
+}
+.end-half .end-face[data-blank] {
+  transform: rotateX(180deg);
+}
+/* Each third leans its own way: light on one side, shade towards the fold, and the fold itself. */
+.end-face::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  opacity: var(--fold, 0);
+  background: linear-gradient(90deg, rgb(27 33 96 / 0.02) 20%, rgb(27 33 96 / 0.13) calc(100% - 3px), #fff calc(100% - 3px) calc(100% - 1.5px), rgb(27 33 96 / 0.42) calc(100% - 1.5px));
+}
+.end-third:nth-child(3) .end-face::before,
+.end-third:nth-child(2) .end-face[data-blank]::before {
+  transform: scaleX(-1);
+}
+.end-third:nth-child(1) .end-face::before {
+  background: linear-gradient(90deg, rgb(27 33 96 / 0.1), rgb(27 33 96 / 0) 40% 60%, rgb(27 33 96 / 0.09));
+}
+.end-half .end-face::before {
+  background: linear-gradient(rgb(27 33 96 / 0.16), rgb(27 33 96 / 0.02) 60%);
+}
+.end-half .end-face[data-blank]::before {
+  background: linear-gradient(115deg, #fff 8%, rgb(27 33 96 / 0) 40%, rgb(27 33 96 / 0.13));
+}
+.end-face::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgb(30 24 60);
+  opacity: var(--shade, 0);
+}
+.end-tie {
+  position: absolute;
+  left: 33.333%;
+  top: 0;
+  width: 33.334%;
+  height: 50%;
+  overflow: visible;
+  visibility: hidden;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.end-tie path {
+  stroke: #d63a73;
+  stroke-width: var(--wide);
+  stroke-dasharray: 1 2;
+}
+.end-tie path[data-edge] {
+  stroke: #6d1236;
+  stroke-width: calc(var(--wide) * 1.75);
+}
+.end-tie [data-step="0"] { stroke-dashoffset: var(--d0); visibility: inherit; }
+.end-tie [data-step="1"] { stroke-dashoffset: var(--d1); }
+.end-tie [data-step="2"] { stroke-dashoffset: var(--d2); }
+
+/* With movement off the creases go at once, and do not trickle down through the page one element at a time. */
+@media (prefers-reduced-motion: reduce) {
+  .end,
+  .end * {
+    transition: none !important;
+  }
+}

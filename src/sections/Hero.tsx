@@ -1,16 +1,20 @@
 import { profile } from "../data/content";
-import Untangle from "./hero/Untangle";
+import Pocket from "./hero/Pocket";
+import "./hero/hero.css";
 
 export function Hero() {
   return (
-    <section id="top" className="ground overflow-hidden">
-      <div className="wrap grid grid-cols-1 items-center gap-7 pb-10 pt-7 sm:gap-10 lg:min-h-[calc(100vh-116px)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.08fr)] lg:gap-8 lg:py-8">
-        <div>
-          <h1 className="font-display text-[clamp(2.7rem,min(5.1vw,9.6vh),6.4rem)] font-bold leading-[0.99]">
-            <span className="block">Give me the&nbsp;mess.</span>
-            <span className="block">I'll hand you the&nbsp;product.</span>
-          </h1>
-          <p className="mt-5 max-w-[34rem] text-lg text-ink-dim md:text-xl md:leading-relaxed">
+    <section id="top" className="hero ground">
+      <div className="hero-grid">
+        <h1 className="hero-title font-display">
+          <span className="block">Give me the&nbsp;mess.</span>
+          <span className="block">I'll hand you the&nbsp;product.</span>
+        </h1>
+        <div className="hero-stage">
+          <Pocket />
+        </div>
+        <div className="hero-words flex flex-col">
+          <p className="max-w-[34rem] text-lg text-ink-dim md:text-xl md:leading-relaxed">
             I'm Shiv Kumar, a business analyst moving into product. I sit with
             the people stuck in a broken process, work out what's really wrong,
             and prototype the fix before anyone signs off on it.
@@ -22,11 +26,14 @@ export function Hero() {
             <a href={profile.resumeUrl} target="_blank" rel="noreferrer" className="sewn sewn-plain">
               Resume
             </a>
+            {/* in a wider window this door is in the header */}
+            <button type="button" className="link min-h-[44px] max-md:w-full max-md:text-left md:text-base xl:hidden" onClick={() => window.dispatchEvent(new Event("open-short"))}>
+              The one-minute version
+            </button>
           </div>
-          <p className="mt-5 font-medium">{profile.availability}. {profile.location}.</p>
-        </div>
-        <div className="drawn relative h-[460px] w-full sm:h-[600px] lg:h-[min(max(680px,40vw),calc(100vh-170px))]">
-          <Untangle />
+          <p className="hero-open mt-5 font-medium">
+            {profile.availability}, {profile.location}.
+          </p>
         </div>
       </div>
     </section>

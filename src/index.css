@@ -2,6 +2,26 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Stand-ins with the width of the web fonts, so nothing moves when those arrive. */
+@font-face {
+  font-family: "Anek stand-in";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Roboto Bold"), local("Roboto-Bold");
+  font-weight: 400 800;
+  size-adjust: 107%;
+}
+@font-face {
+  font-family: "Mukta stand-in";
+  src: local("Arial"), local("ArialMT"), local("Roboto"), local("Roboto-Regular");
+  font-weight: 400 500;
+  size-adjust: 93.5%;
+}
+@font-face {
+  font-family: "Mukta stand-in";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Roboto Bold"), local("Roboto-Bold");
+  font-weight: 600 700;
+  size-adjust: 89.5%;
+}
+
 /* Three grounds. A section picks one with its class; every token follows. */
 :root {
   --surface: 27 33 96;
@@ -14,6 +34,10 @@
   --primary: 255 198 61;
   --on-primary: 27 33 96;
   --wrap: clamp(1240px, 66vw, 1680px);
+  /* Three movements, each with its time and its curve: transition: transform var(--pull); */
+  --paper: 420ms cubic-bezier(0.3, 0, 0.2, 1.15); /* paper lands */
+  --pull: 180ms cubic-bezier(0.22, 1, 0.36, 1); /* a thread is pulled tight */
+  --open: 250ms cubic-bezier(0.2, 0.7, 0.2, 1); /* something opens */
   --violet: 255 163 197;
   --amber: 255 164 120;
   --emerald: 128 222 174;
@@ -45,14 +69,16 @@
 
 @layer base {
   html {
+    position: relative; /* Framer measures the sideways photos from here. */
     scroll-behavior: smooth;
     scroll-padding-top: 72px;
     background: rgb(27 33 96);
+    overscroll-behavior-x: none; /* A swipe along the photos or a row of cards must not turn back a page. */
   }
   body {
     margin: 0;
     color: rgb(var(--ink));
-    font: 400 18px/1.6 Mukta, system-ui, sans-serif;
+    font: 400 18px/1.6 Mukta, "Mukta stand-in", system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
   }
   p,
@@ -67,6 +93,10 @@
   .on-cotton {
     --focus: var(--sky);
   }
+}
+/* Its picture was thrown away with the graphics. Hidden until it has been drawn again (ui/revive.ts). */
+canvas[data-lost] {
+  visibility: hidden;
 }
 ::selection {
   background: rgb(var(--primary));
@@ -96,7 +126,7 @@
     font-stretch: 92%;
   }
   .h2 {
-    font-family: "Anek Latin", Mukta, sans-serif;
+    font-family: "Anek Latin", "Anek stand-in", Mukta, sans-serif;
     font-weight: 700;
     font-stretch: 116%;
     font-size: clamp(2.1rem, 4vw, 3.6rem);
@@ -109,13 +139,24 @@
     text-decoration: underline;
     text-decoration-thickness: 2px;
     text-underline-offset: 5px;
+    transition: text-decoration-thickness 120ms cubic-bezier(0.22, 1, 0.36, 1);
   }
-  .link:hover {
+  .link:active {
     text-decoration-thickness: 4px;
   }
+  @media (hover: hover) {
+    .link:hover {
+      text-decoration-thickness: 4px;
+    }
+  }
 
-  /* Sewn label: the one button shape. */
+  /* Sewn label: the one button shape. Pressed, it goes down and its stitch is drawn in, like a thread pulled tight. */
+  /* Under a mouse it also shows its thickness. Its foot stays where it is, and the press pushes the face down to it. */
   .sewn {
+    --lift: -2px;
+    --sink: 2px;
+    --thick: 4px;
+    --edge: 0 0 0 -1px rgb(190 128 14);
     position: relative;
     display: inline-flex;
     align-items: center;
@@ -127,7 +168,8 @@
     color: rgb(var(--on-primary));
     font-weight: 600;
     line-height: 1.2;
-    transition: transform 0.18s;
+    box-shadow: var(--edge);
+    transition: transform var(--pull), box-shadow var(--pull);
   }
   .sewn::after {
     content: "";
@@ -135,9 +177,23 @@
     inset: 5px;
     border: 1.5px dashed rgb(var(--on-primary) / 0.5);
     pointer-events: none;
+    transition: transform var(--pull);
   }
-  .sewn:hover {
-    transform: translateY(-2px);
+  @media (hover: hover) {
+    .sewn:hover:not(:disabled, [aria-disabled="true"]) {
+      --edge: 0 var(--thick) 0 0 rgb(190 128 14);
+      transform: translateY(var(--lift));
+    }
+  }
+  /* Named twice, so that no button's own hover rule holds it up while it is pressed. */
+  .sewn.sewn:active:not(:disabled, [aria-disabled="true"]) {
+    --edge: 0 0 0 -1px rgb(190 128 14);
+    transform: translateY(var(--sink));
+    transition-duration: 90ms;
+  }
+  .sewn:active:not(:disabled, [aria-disabled="true"])::after {
+    transform: scale(var(--sx, 0.965), var(--sy, 0.864)); /* --sx and --sy: main.tsx */
+    transition-duration: 90ms;
   }
   .sewn-plain {
     background: transparent;
@@ -146,6 +202,30 @@
   }
   .sewn-plain::after {
     content: none;
+  }
+
+  /* The door in the header: there when it fits between the name and the links. */
+  .door-room {
+    display: none;
+  }
+  .door {
+    display: none;
+    min-height: 44px;
+    align-items: center;
+    white-space: nowrap;
+    font-size: 16px;
+  }
+  @media (min-width: 1280px) {
+    .door-room {
+      display: block;
+      flex: 1;
+      container-type: inline-size;
+    }
+    @container (min-width: 198px) {
+      .door {
+        display: inline-flex;
+      }
+    }
   }
 
   .thread {
@@ -205,6 +285,14 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .sewn {
+    --lift: 0px;
+    --sink: 0px;
+    --thick: 0px;
+  }
+  .sewn-plain:active {
+    box-shadow: inset 0 0 0 3px rgb(var(--ink) / 0.7);
+  }
   html {
     scroll-behavior: auto;
   }

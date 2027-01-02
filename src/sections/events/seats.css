@@ -1,0 +1,211 @@
+/* Events: the hall, its lights, its chairs, and one photo on its own. */
+
+/*
+ * The dark part of a photo: three strips in one mask, a lamp each. They overlap, and the curve of each
+ * edge is such that two of them together are as dark as one alone.
+ */
+.lights {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  -webkit-mask: var(--shape) 0 0 / 100% 100% no-repeat;
+  mask: var(--shape) 0 0 / 100% 100% no-repeat;
+}
+.lights i {
+  position: absolute;
+  inset: 0;
+  opacity: 0.8;
+  background: linear-gradient(
+    90deg,
+    transparent 24%,
+    rgb(11 4 16 / 0.41) 28.5%,
+    rgb(11 4 16 / 0.69) 33%,
+    rgb(11 4 16 / 0.88) 37.5%,
+    rgb(11 4 16) 42% 58%,
+    rgb(11 4 16 / 0.88) 62.5%,
+    rgb(11 4 16 / 0.69) 67%,
+    rgb(11 4 16 / 0.41) 71.5%,
+    transparent 76%
+  );
+}
+.lights i:first-child,
+.lights i:last-child {
+  background: linear-gradient(
+    90deg,
+    rgb(11 4 16) 24%,
+    rgb(11 4 16 / 0.88) 28.5%,
+    rgb(11 4 16 / 0.69) 33%,
+    rgb(11 4 16 / 0.41) 37.5%,
+    transparent 42%
+  );
+}
+.lights i:last-child {
+  transform: scaleX(-1);
+}
+.lights-on i {
+  animation: lamp 300ms linear both;
+}
+.lights-on i:nth-child(2) {
+  animation-delay: 130ms;
+}
+.lights-on i:last-child {
+  animation-delay: 260ms;
+}
+/* A tube catches, drops, and holds. */
+@keyframes lamp {
+  0% {
+    opacity: 0.8;
+  }
+  22% {
+    opacity: 0.3;
+  }
+  42% {
+    opacity: 0.64;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.photo {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background: #1a0a14;
+  cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.photo:focus-visible {
+  outline-offset: -3px;
+}
+.photo-name {
+  background: rgb(22 26 70 / 0.92);
+  color: #fff;
+  font-weight: 500;
+  line-height: 1.375;
+}
+.strip-grab,
+.strip-grab .photo {
+  cursor: grab;
+}
+.strip-held,
+.strip-held .photo {
+  cursor: grabbing;
+}
+
+.hall {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+/* Over the chairs, which would hide an ordinary outline. */
+.hall:focus-visible {
+  outline: 0;
+}
+.hall:focus-visible::after {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  border: 3px solid rgb(var(--focus, var(--primary)));
+  pointer-events: none;
+}
+.hall svg {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  display: block;
+  overflow: visible;
+  clip-path: inset(-60px 0 0 0);
+}
+.hall-rise {
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.hall-arms {
+  opacity: 0;
+  transform-origin: 0 -43px;
+}
+.hall-clap {
+  transform-origin: 20.6px -62px;
+}
+.hall-head {
+  transform-origin: 0 -54px;
+}
+
+.room {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: transparent;
+  color: #fff;
+  touch-action: pinch-zoom;
+}
+.room::backdrop {
+  background: transparent;
+}
+.room-wall {
+  position: absolute;
+  inset: 0;
+  background: rgb(14 6 18);
+}
+.room-pic {
+  position: absolute;
+  display: block;
+  max-width: none;
+  background-size: 100% 100%;
+}
+.room-name {
+  position: absolute;
+  left: 50%;
+  width: min(720px, 100% - 40px);
+  transform: translateX(-50%);
+  text-align: center;
+  font-weight: 500;
+  line-height: 1.35;
+}
+/* The words and the keys come once the photo is out of the crowd. */
+.room-late {
+  animation: room-late 160ms 220ms ease-out both;
+}
+.room-shut {
+  pointer-events: none;
+}
+@keyframes room-late {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .room-late {
+    animation: none;
+  }
+}
+.room-key {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 3px;
+  background: rgb(92 18 48);
+  color: #fff;
+  transition: background 120ms;
+}
+@media (hover: hover) {
+  .room-key:hover {
+    background: rgb(132 32 74);
+  }
+}
+.room-key:active {
+  background: rgb(168 27 88);
+}

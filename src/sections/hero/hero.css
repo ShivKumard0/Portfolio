@@ -1,0 +1,108 @@
+/*
+ * First screen. Words left, stage right; the stage bleeds to the nav, the window edge and
+ * the woven border. The stage's height comes from the window and the headline size only,
+ * never from how the words wrap, so a late web font cannot move or resize it.
+ *   --fs headline size   --h height of the first screen   --w width of the two columns
+ */
+.hero {
+  container-type: inline-size;
+  overflow: hidden;
+}
+.hero-grid {
+  --fs: clamp(2.5rem, min(12.6vw, 6.5svh), 4rem);
+  --edge: 20px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  padding: 16px var(--edge) 40px;
+}
+.hero-title {
+  font-size: var(--fs);
+  font-weight: 700;
+  line-height: 0.96;
+}
+.hero-stage {
+  position: relative;
+  margin: 14px calc(-1 * var(--edge)) 0;
+  height: clamp(
+    360px,
+    100svh - 64px - 3.84 * var(--fs) - 30px - min(84px, max(12px, (100svh - 640px) * 0.35)),
+    520px
+  );
+}
+.hero-words {
+  padding-top: 24px;
+}
+/* on a phone held upright, what he is looking for comes before who he is */
+@media (max-width: 767px) and (min-height: 501px) {
+  .hero-open {
+    order: -1;
+    margin: 0 0 14px;
+  }
+}
+@media (min-width: 768px) {
+  .hero-grid {
+    --edge: 48px;
+  }
+}
+
+/* a phone on its side: still split, and the button still on the first screen */
+@media (min-width: 600px) and (max-width: 1023px) and (max-height: 500px) {
+  .hero-grid {
+    --fs: clamp(2rem, min(5.6vw, 11svh), 3rem);
+    grid-template: auto 1fr / minmax(0, 1fr) minmax(0, 1.08fr);
+    column-gap: 24px;
+    padding-bottom: 28px;
+  }
+  .hero-stage {
+    grid-area: 1 / 2 / span 2;
+    height: max(286px, 100svh - 72px);
+    margin: -16px calc(-1 * var(--edge)) -28px 0;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero-grid {
+    --w: min(var(--wrap), 100cqw - 96px);
+    --words: 350px;
+    --fs: max(46px, min(6.3vw, 11.2vh, (100vh - 116px - var(--words)) / 3.84, var(--wrap) * 0.0745));
+    --h: max(100vh - 116px, 3.84 * var(--fs) + var(--words));
+    width: var(--w);
+    height: var(--h);
+    margin-inline: auto;
+    padding: 0;
+    grid-template: 1fr auto auto 1fr / minmax(0, 1fr) minmax(0, 1.08fr);
+    column-gap: 32px;
+    /* Tab goes through the words before the stage, as the eye does */
+    reading-flow: grid-columns;
+  }
+  .hero-title {
+    grid-row: 2;
+    padding-top: 20px;
+  }
+  .hero-words {
+    grid-area: 3 / 1;
+    padding: 20px 0;
+  }
+  .hero-stage {
+    grid-area: 1 / 2 / -1;
+    height: var(--h);
+    margin: 0 calc((var(--w) - 100cqw) / 2) 0 0;
+  }
+}
+/* here the third way in has a line of its own */
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .hero-grid {
+    --words: 390px;
+  }
+}
+@media (min-width: 1280px) {
+  .hero-grid {
+    --words: 290px;
+  }
+}
+@media (min-width: 1600px) {
+  .hero-grid {
+    --fs: max(46px, min(5.8vw, 10.6vh, (100vh - 116px - var(--words)) / 3.84));
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  }
+}

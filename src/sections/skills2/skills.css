@@ -1,0 +1,188 @@
+/* What I work with. Every measure that changes with the window is a variable, so the rows below stay put. */
+.skills {
+  --top: 56px;
+  --under-heading: 28px;
+  --between: 28px;
+  --strip: 16px;
+  --under-strip: 12px;
+  --title: 24px;
+  --title-line: 30px;
+  --under-title: 6px;
+  --skill: 17px;
+  --row: 28px;
+  padding-top: var(--top);
+  /* Tucked 1px under the next section. The heading is a fraction of a pixel tall, and the page would show through. */
+  padding-bottom: 1px;
+  margin-bottom: -1px;
+}
+.skills-list {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--between);
+  margin-top: var(--under-heading);
+  -webkit-tap-highlight-color: transparent;
+}
+.skills-group {
+  position: relative;
+  min-width: 0;
+}
+/* The room the thread needs is kept even while there is no thread, so nothing moves when it comes. */
+.skills-strip {
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--strip);
+  padding-top: calc((var(--strip) - 8px) / 2);
+}
+.skills-list[data-drawn] .thread {
+  visibility: hidden;
+}
+.skills-list > canvas {
+  position: absolute;
+  display: none;
+  pointer-events: none;
+}
+/* The title's box takes in the thread above it, so a jump to the title shows both. */
+.skills-title {
+  padding-top: calc(var(--strip) + var(--under-strip));
+  font-size: var(--title);
+  font-weight: 700;
+  line-height: var(--title-line);
+}
+.skills-title button {
+  position: relative;
+  display: block;
+  font: inherit;
+  font-stretch: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: inherit;
+  -webkit-user-select: text;
+  user-select: text;
+  scroll-margin-top: 44px;
+}
+.skills-title button::after {
+  content: "";
+  position: absolute;
+  inset: 50% 0 auto;
+  height: 44px;
+  transform: translateY(-50%);
+}
+.skills-items {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template: repeat(var(--half), var(--row)) / minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: 12px;
+  margin-top: var(--under-title);
+  font-size: var(--skill);
+  line-height: var(--row);
+}
+/* index.css sets text-wrap on every li, which also switches wrapping back on. */
+.skills-items > li {
+  white-space: nowrap;
+  text-wrap: nowrap;
+}
+
+/* The narrowest phones: the second column is as wide as its words, so none of them passes the thread's end. */
+@media (max-width: 349px) {
+  .skills {
+    --skill: 16px;
+  }
+  .skills-items {
+    grid-template-columns: minmax(0, 1fr) max-content;
+  }
+}
+
+@media (min-width: 768px) {
+  .skills {
+    --top: 48px;
+    --under-heading: 32px;
+    --under-strip: 18px;
+    --title: 26px;
+    --title-line: 32px;
+    --under-title: 10px;
+    --row: 30px;
+  }
+  .skills-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 36px 40px;
+  }
+  .skills-items {
+    display: block;
+  }
+  .skills-items > li {
+    height: var(--row);
+  }
+  .skills-items[data-pair] {
+    display: grid;
+    grid-template-columns: max-content max-content;
+    column-gap: 20px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .skills {
+    --top: 56px;
+    --under-heading: 36px;
+    --between: 28px;
+    --last: 302px;
+    --row: 34px;
+  }
+  .skills-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) var(--last);
+    gap: var(--between);
+  }
+}
+
+@media (min-width: 1200px) {
+  .skills {
+    --under-heading: 40px;
+    --between: 44px;
+    --last: 330px;
+    --title-line: 34px;
+    --under-title: 12px;
+    --skill: 18px;
+    --row: 38px;
+  }
+  .skills-items[data-pair] {
+    column-gap: 28px;
+  }
+}
+
+@media (min-width: 1360px) {
+  .skills {
+    --between: 48px;
+    --last: 372px;
+    --title: 28px;
+    --skill: 20px;
+  }
+}
+
+/* A short window, 1366 x 620 say. */
+@media (min-width: 1024px) and (max-height: 679px) {
+  .skills {
+    --top: 44px;
+    --under-heading: 30px;
+    --under-strip: 14px;
+    --under-title: 8px;
+    --row: 35px;
+  }
+}
+@media (min-width: 1024px) and (max-width: 1199px) and (max-height: 679px) {
+  .skills {
+    --row: 34px;
+  }
+}
+
+/* A tall one, 1440 x 900 say. */
+@media (min-width: 1200px) and (min-height: 800px) {
+  .skills {
+    --top: 104px;
+    --under-heading: 52px;
+    --under-strip: 22px;
+    --title-line: 36px;
+    --under-title: 14px;
+    --row: 42px;
+  }
+}

@@ -63,27 +63,3 @@ export function OncCard() {
     </div>
   );
 }
-
-const RIVALS = ["Amaha", "YourDOST", "Lissun", "Wysa", "Lyra Health"];
-
-/** Five undyed threads and the one opening. */
-export function CittaaThreads() {
-  return (
-    <div className="space-y-3">
-      <p>
-        <strong className="font-bold">Five established names.</strong>{" "}
-        <span className="text-ink-dim">I compared what each offers and how it sells to companies, then looked for the space between them.</span>
-      </p>
-      {RIVALS.map((r) => (
-        <div key={r} className="grid grid-cols-[7.5rem_1fr] items-center gap-4 md:grid-cols-[11rem_1fr]">
-          <span className="font-medium">{r}</span>
-          <span aria-hidden className="h-px bg-ink-faint/60" />
-        </div>
-      ))}
-      <div className="grid grid-cols-1 items-center gap-x-4 gap-y-2 pt-2 md:grid-cols-[11rem_1fr]">
-        <span className="font-display text-xl font-bold leading-tight">CITTAA: early detection</span>
-        <Cloth motif="diamonds" cell={2.6} className="h-[72px]" />
-      </div>
-    </div>
-  );
-}

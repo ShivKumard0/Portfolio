@@ -1,0 +1,131 @@
+/* Events, stacked: heading, photo, caption, prints. */
+.finale {
+  position: relative;
+}
+.ev {
+  position: relative;
+  padding: 40px 0 56px;
+}
+.ev-frame {
+  position: relative;
+  /* Edge to edge: .wrap leaves 20px each side here. */
+  width: calc(100% + 40px);
+  height: min(75vw, 78vh);
+  margin: 16px -20px 0;
+}
+.ev-caption {
+  min-height: 2.8em;
+  margin-top: 10px;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+/* Rows of five and four, both the full width. */
+.ev-prints {
+  display: grid;
+  grid-template-columns: repeat(20, minmax(0, 1fr));
+  grid-auto-rows: 56px;
+  gap: 12px 8px;
+  margin-top: 14px;
+}
+.ev-prints > * {
+  grid-column: span 4;
+}
+.ev-prints > :nth-child(n + 6) {
+  grid-column: span 5;
+}
+.ev-standing {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .ev-frame {
+    width: 100%;
+    height: min(66.7vw - 64px, 78vh);
+    margin-inline: 0;
+  }
+  .ev-caption {
+    min-height: 1.4em;
+  }
+  .ev-prints {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-template-rows: 58px;
+  }
+  .ev-prints > :nth-child(n) {
+    grid-column: auto;
+  }
+}
+
+/* Wide: he stands at the left with his back to you and the photo hangs in front of him. */
+@media (min-width: 1024px) and (min-height: 600px) {
+  .finale {
+    /* Height of the scene. The width term keeps a tall, narrow window from leaving a hole above the photo. */
+    --S: clamp(560px, min(100vh - 72px, 54vw), 860px);
+    /* His width. His height is 0.908 of it. */
+    --F: min(620px, (var(--S) - 206px) * 1.1015, 39.5vw);
+    --L: max(48px, (100% - var(--wrap)) / 2);
+    /* The photo: left edge just past his shoulder, 3:2, right edge at most 48px from the window's. */
+    --P: min(100% - 48px - var(--L) - 0.8 * var(--F), (var(--S) - 168px) * 1.5);
+  }
+  @supports (height: 1svh) {
+    .finale {
+      --S: clamp(560px, min(100svh - 72px, 54vw), 860px);
+    }
+  }
+  .ev {
+    height: var(--S);
+    padding: 0;
+  }
+  .ev > .wrap {
+    position: static;
+    width: auto;
+    margin: 0;
+  }
+  .ev-title {
+    position: absolute;
+    top: 24px;
+    left: var(--L);
+    width: calc(0.8 * var(--F) - 20px);
+  }
+  .ev-frame {
+    position: absolute;
+    bottom: 140px;
+    left: calc(var(--L) + 0.8 * var(--F));
+    width: var(--P);
+    height: auto;
+    aspect-ratio: 3 / 2;
+    margin: 0;
+  }
+  .ev-caption,
+  .ev-prints {
+    position: absolute;
+    left: calc(var(--L) + var(--F) + 12px);
+    width: calc(var(--P) - 0.2 * var(--F) - 12px);
+    margin: 0;
+  }
+  .ev-caption {
+    bottom: 100px;
+    min-height: 0;
+    font-size: 18px;
+    line-height: 26px;
+    white-space: nowrap;
+  }
+  .ev-prints {
+    bottom: 24px;
+  }
+  .ev-standing {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: var(--L);
+    width: var(--F);
+    height: var(--S);
+    pointer-events: none;
+  }
+  .ev-standing > img {
+    position: absolute;
+    bottom: 0;
+  }
+}

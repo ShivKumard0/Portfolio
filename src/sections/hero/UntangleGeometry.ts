@@ -23,21 +23,21 @@ interface Loose {
 
 /** The six papers that become the six steps, in process order. */
 export const SLIPS: (Loose & { pin: Pt })[] = [
-  { d: [184, 176], m: [126, 114], at: [0.185, 0.2], atM: [0.19, 0.18], rot: -9, pin: [0.1, -0.4] },
+  { d: [184, 176], m: [134, 116], at: [0.185, 0.2], atM: [0.187, 0.18], rot: -9, pin: [0.1, -0.4] },
   { d: [262, 154], m: [172, 108], at: [0.71, 0.17], atM: [0.7, 0.16], rot: 5, pin: [-0.4, -0.4] },
-  { d: [156, 156], m: [98, 98], at: [0.49, 0.47], atM: [0.49, 0.46], rot: -7, pin: [0.04, -0.4] },
-  { d: [214, 142], m: [130, 98], at: [0.205, 0.64], atM: [0.215, 0.63], rot: 9, pin: [0.42, -0.4] },
-  { d: [168, 206], m: [110, 132], at: [0.815, 0.62], atM: [0.81, 0.61], rot: 8, pin: [0.3, -0.42] },
-  { d: [256, 132], m: [176, 92], at: [0.42, 0.86], atM: [0.43, 0.865], rot: -4, pin: [-0.475, -0.4] },
+  { d: [156, 156], m: [98, 98], at: [0.49, 0.47], atM: [0.52, 0.46], rot: -7, pin: [0.04, -0.4] },
+  { d: [214, 142], m: [130, 98], at: [0.205, 0.632], atM: [0.215, 0.63], rot: 9, pin: [0.42, -0.4] },
+  { d: [168, 206], m: [114, 134], at: [0.815, 0.62], atM: [0.81, 0.61], rot: 8, pin: [0.3, -0.42] },
+  { d: [256, 132], m: [190, 92], at: [0.42, 0.868], atM: [0.43, 0.875], rot: -4, pin: [-0.475, -0.4] },
 ];
 
 /** Everything else on the desk. Each scrap is swept into the step it belonged to. */
 export const SCRAPS: (Loose & { id: string; to: number })[] = [
-  { id: "approved", d: [178, 44], m: [122, 32], at: [0.205, 0.425], atM: [0.21, 0.4], rot: 5, to: 1 },
-  { id: "version", d: [148, 44], m: [100, 32], at: [0.86, 0.365], atM: [0.83, 0.345], rot: -6, to: 1 },
-  { id: "stores", d: [116, 112], m: [88, 74], at: [0.6, 0.69], atM: [0.572, 0.69], rot: 13, to: 2 },
-  { id: "ref", d: [172, 40], m: [112, 30], at: [0.82, 0.93], atM: [0.8, 0.945], rot: -7, to: 5 },
-  { id: "pending", d: [168, 58], m: [106, 40], at: [0.44, 0.27], atM: [0.45, 0.29], rot: -14, to: 0 },
+  { id: "approved", d: [178, 44], m: [134, 32], at: [0.205, 0.425], atM: [0.2, 0.43], rot: 5, to: 1 },
+  { id: "version", d: [148, 44], m: [108, 32], at: [0.86, 0.365], atM: [0.83, 0.345], rot: -6, to: 1 },
+  { id: "stores", d: [116, 112], m: [88, 74], at: [0.593, 0.682], atM: [0.515, 0.68], rot: 13, to: 2 },
+  { id: "ref", d: [172, 40], m: [112, 30], at: [0.82, 0.93], atM: [0.815, 0.945], rot: -7, to: 5 },
+  { id: "pending", d: [168, 58], m: [106, 40], at: [0.427, 0.28], atM: [0.36, 0.33], rot: -14, to: 0 },
 ];
 
 interface Rect { x: number; y: number; w: number; h: number }
@@ -45,10 +45,12 @@ interface Rect { x: number; y: number; w: number; h: number }
 export interface Geo {
   W: number;
   H: number;
-  /** tight layout: narrow or short. Says nothing about type size. */
+  /** tight window: narrow or short. The papers only shrink when it is narrow. */
   compact: boolean;
-  /** narrow: smallest type, no step descriptions */
+  /** narrow: small papers, no step descriptions */
   phone: boolean;
+  /** the smaller set of papers and its own string: a phone, or a narrow column */
+  small: boolean;
   /** grows type and hardware on big stages; 1 everywhere else */
   z: number;
   /** scale applied to loose papers */
@@ -68,47 +70,46 @@ export interface Geo {
 
 export function geometry(W: number, H: number): Geo {
   const phone = W < 470;
-  const compact = phone || H < 560;
+  const small = W < 580;
+  const compact = phone || H < 540;
   const z = compact ? 1 : clamp(Math.min(W / 650, H / 680), 1, 1.35);
-  const desk = H - (compact ? 62 : 74 * z);
+  const desk = H - (compact ? 54 : 60 * z);
   const win = { x: 3, y: 3, w: W - 6, h: desk - 3 };
-  const head = compact ? 42 : 66 * z;
+  const head = compact ? 42 : 58 * z;
   const pad = compact ? 8 : 12 * z;
-  const metH = phone ? 74 : compact ? 58 : 92 * z;
+  const metH = phone ? 96 : compact ? 66 : 88 * z;
   const gut = compact ? 34 : 52 * z;
   const gap = compact ? 4 : 6 * z;
-  const btn = phone ? { w: 94, h: 36 } : { w: 126 * z, h: (compact ? 38 : 42) * z };
-  const bead = compact ? 38 : 44 * z;
+  const btn = phone ? { w: 128, h: 44 } : { w: 156 * z, h: 46 * z };
+  const bead = compact ? 40 : 44 * z;
   const gx = win.x + gut / 2 + (compact ? 0 : 1);
   const pitch = (win.h - head - metH - pad * 2 + gap) / 6;
   const x = win.x + gut;
   const w = win.w - gut - pad;
   return {
-    W, H, compact, phone, z, btn, bead, win, head, gx, desk,
+    W, H, compact, phone, small, z, btn, bead, win, head, gx, desk,
     rows: Array.from({ length: 6 }, (_, k) => ({ x, y: win.y + head + k * pitch, w, h: pitch - gap })),
-    // the lower bounds keep the smallest writing (13px compact, 15px roomy) legible
-    ms: compact
-      ? clamp(Math.min(W / 350, desk / 378), phone ? 0.93 : 1, 1.35)
-      : clamp(Math.min(W / 600, desk / 546), 0.87, 1.5),
+    // the lower bounds keep the smallest writing on the papers at 14px
+    ms: small ? clamp(Math.min(W / 350, desk / 430), 1, 1.35) : clamp(Math.min(W / 600, desk / 546), 0.88, 1.5),
     met: { x, y: win.y + win.h - pad - metH, w, h: metH },
-    rail: { y: desk + (compact ? 26 : 30 * z), x0: gx + (compact ? 10 : 6), x1: W - btn.w - bead / 2 - (phone ? 19 : 24) },
+    rail: { y: desk + (compact ? 30 : 34 * z), x0: gx + (compact ? 10 : 6), x1: W - btn.w - bead / 2 - (phone ? 14 : 24) },
   };
 }
 
-export const looseSize = (s: Loose, g: Geo): Pt => (g.compact ? s.m : s.d);
+export const looseSize = (s: Loose, g: Geo): Pt => (g.small ? s.m : s.d);
 export const loosePos = (s: Loose, g: Geo): Pt => {
-  const [fx, fy] = g.compact ? s.atM : s.at;
+  const [fx, fy] = g.small ? s.atM : s.at;
   return [fx * g.W, fy * g.desk];
 };
 
 /* ── The string ─────────────────────────────────────────────── */
 
-export const PER_SEG = 46;
 export const LEAD = 20;
 export const TAIL = 22;
+export const PER_SEG = 46;
+export const N_SAMPLES = LEAD + PER_SEG * 5 + 1 + TAIL;
 /** samples per drawn chunk; chunks are painted in order so crossings read as over/under */
 export const CHUNK = 5;
-export const N_SAMPLES = LEAD + PER_SEG * 5 + 1 + TAIL;
 export const N_CHUNKS = Math.ceil((N_SAMPLES - 1) / CHUNK);
 
 /**
@@ -125,6 +126,16 @@ const ROUTE: Pt[][] = [
   [[0.972, 0.537], [0.987, 0.696], [0.956, 0.818], [0.856, 0.861], [0.750, 0.836], [0.678, 0.845], [0.664, 0.904], [0.733, 0.910], [0.750, 0.849], [0.678, 0.818], [0.642, 0.873], [0.622, 0.955], [0.456, 0.972], [0.289, 0.974], [0.194, 0.940], [0.184, 0.855]],
 ];
 
+/** The same for the smaller papers, where the papers sit closer and the gaps between them are elsewhere. */
+const LOOSE_END_M: Pt[] = [[0.023, 0.072], [0.040, 0.026], [0.091, 0.017], [0.126, 0.043], [0.097, 0.068], [0.069, 0.047], [0.097, 0.017], [0.160, 0.017]];
+const ROUTE_M: Pt[][] = [
+  [[0.251, 0.030], [0.320, 0.021], [0.389, 0.055], [0.446, 0.098], [0.423, 0.140], [0.377, 0.115], [0.400, 0.068], [0.451, 0.026], [0.497, 0.019]],
+  [[0.549, 0.015], [0.657, 0.015], [0.829, 0.030], [0.954, 0.043], [0.983, 0.128], [0.980, 0.245], [0.931, 0.298], [0.829, 0.296], [0.697, 0.298], [0.623, 0.285], [0.580, 0.311], [0.611, 0.336], [0.651, 0.315], [0.617, 0.289], [0.560, 0.304], [0.526, 0.332]],
+  [[0.474, 0.347], [0.411, 0.345], [0.380, 0.379], [0.380, 0.436], [0.371, 0.481], [0.331, 0.511], [0.297, 0.494], [0.320, 0.472], [0.366, 0.485], [0.391, 0.523]],
+  [[0.406, 0.596], [0.457, 0.604], [0.500, 0.587], [0.503, 0.557], [0.463, 0.545], [0.434, 0.566], [0.469, 0.598], [0.531, 0.587], [0.594, 0.566], [0.651, 0.532], [0.666, 0.481], [0.674, 0.434], [0.714, 0.404], [0.754, 0.421], [0.731, 0.447], [0.691, 0.434], [0.714, 0.404], [0.789, 0.402], [0.874, 0.426]],
+  [[0.980, 0.511], [0.997, 0.564], [0.991, 0.681], [0.971, 0.783], [0.903, 0.834], [0.811, 0.855], [0.754, 0.847], [0.749, 0.813], [0.789, 0.800], [0.823, 0.826], [0.789, 0.855], [0.714, 0.860], [0.663, 0.877], [0.657, 0.928], [0.606, 0.966], [0.486, 0.979], [0.314, 0.987], [0.171, 0.994], [0.097, 0.962], [0.069, 0.894], [0.097, 0.826]],
+];
+
 /** Smooth curve through pts, resampled to n evenly spaced points (end excluded). */
 function smooth(pts: Pt[], n: number): Pt[] {
   const fine: Pt[] = [];
@@ -138,6 +149,10 @@ function smooth(pts: Pt[], n: number): Pt[] {
     for (let u = 0; u < 16; u++) fine.push([f(0, u / 16), f(1, u / 16)]);
   }
   fine.push(pts[pts.length - 1]);
+  return resample(fine, n);
+}
+
+function resample(fine: Pt[], n: number): Pt[] {
   const len = [0];
   for (let i = 1; i < fine.length; i++) len.push(len[i - 1] + Math.hypot(fine[i][0] - fine[i - 1][0], fine[i][1] - fine[i - 1][1]));
   const total = len[len.length - 1];
@@ -226,13 +241,14 @@ export function buildString(g: Geo): StringModel {
   const t: number[] = [];
   const px = ([x, y]: Pt): Pt => [x * g.W, y * g.desk];
   const c0 = cleanPin(0, g);
-  mess.push(...smooth([...LOOSE_END.map(px), messPin(0, g)], LEAD));
+  mess.push(...smooth([...(g.small ? LOOSE_END_M : LOOSE_END).map(px), messPin(0, g)], LEAD));
   for (let i = 0; i < LEAD; i++) {
-    clean.push([c0[0], c0[1] - (1 - i / LEAD) * (g.rows[0].h / 2 + (g.compact ? 6 : 9))]);
+    const back = 1 - i / LEAD;
+    clean.push([c0[0], c0[1] - back * (g.rows[0].h / 2 + (g.compact ? 6 : 9))]);
     t.push(0);
   }
   for (let k = 0; k < 5; k++) {
-    mess.push(...smooth([messPin(k, g), ...ROUTE[k].map(px), messPin(k + 1, g)], PER_SEG));
+    mess.push(...smooth([messPin(k, g), ...(g.small ? ROUTE_M : ROUTE)[k].map(px), messPin(k + 1, g)], PER_SEG));
     const ca = cleanPin(k, g);
     const cb = cleanPin(k + 1, g);
     for (let i = 0; i < PER_SEG; i++) {
@@ -273,7 +289,7 @@ export function tailPoint(i: number, from: Pt, knobX: number, g: Geo): Pt {
   return [lerp(g.gx + r, Math.max(g.gx + r, knobX), s), y];
 }
 
-/** Catmull-Rom through pts[a..b] as cubic béziers. */
+/** Catmull-Rom through pts[a..b] as cubic béziers. Where a short piece meets a long one the handles are cut short, so it cannot kink. */
 export function pathThrough(pts: Pt[], a: number, b: number): string {
   const f = (n: number) => n.toFixed(1);
   let d = `M${f(pts[a][0])} ${f(pts[a][1])}`;
@@ -282,7 +298,10 @@ export function pathThrough(pts: Pt[], a: number, b: number): string {
     const p1 = pts[i];
     const p2 = pts[i + 1];
     const p3 = pts[Math.min(pts.length - 1, i + 2)];
-    d += `C${f(p1[0] + (p2[0] - p0[0]) / 6)} ${f(p1[1] + (p2[1] - p0[1]) / 6)} ${f(p2[0] - (p3[0] - p1[0]) / 6)} ${f(p2[1] - (p3[1] - p1[1]) / 6)} ${f(p2[0])} ${f(p2[1])}`;
+    const most = Math.hypot(p2[0] - p1[0], p2[1] - p1[1]) * 2.2;
+    const h1 = 1 / Math.max(6, (6 * Math.hypot(p2[0] - p0[0], p2[1] - p0[1])) / (most || 1));
+    const h2 = 1 / Math.max(6, (6 * Math.hypot(p3[0] - p1[0], p3[1] - p1[1])) / (most || 1));
+    d += `C${f(p1[0] + (p2[0] - p0[0]) * h1)} ${f(p1[1] + (p2[1] - p0[1]) * h1)} ${f(p2[0] - (p3[0] - p1[0]) * h2)} ${f(p2[1] - (p3[1] - p1[1]) * h2)} ${f(p2[0])} ${f(p2[1])}`;
   }
   return d;
 }

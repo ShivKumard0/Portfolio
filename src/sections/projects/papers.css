@@ -1,0 +1,156 @@
+/* The plain rows of the project list, each with a pop-up card standing on its line. */
+.pp-list {
+  margin-top: 72px;
+  border-top: 2px solid rgb(var(--ink));
+}
+.pp-row {
+  display: grid;
+  grid-template:
+    "name card" auto
+    "text text" auto
+    "links links" auto / minmax(0, 1fr) 160px;
+  column-gap: 12px;
+  row-gap: 10px;
+  padding-block: 26px;
+}
+.pp-name {
+  grid-area: name;
+}
+.pp-text {
+  grid-area: text;
+}
+.pp-links {
+  grid-area: links;
+}
+.pp-room {
+  grid-area: card;
+  align-self: end;
+  margin-top: -20px;
+}
+@media (min-width: 640px) {
+  .pp-row {
+    grid-template-columns: minmax(0, 1fr) 250px;
+  }
+}
+/* On a phone: five sheets of paper side by side, as tall as the longest, and the next one always shows its edge. */
+@media (max-width: 639px) {
+  .pp-list {
+    --side: 20px;
+    display: flex;
+    gap: 16px;
+    margin: 44px calc(-1 * var(--side)) 0;
+    padding: 8px var(--side) 20px;
+    border: 0;
+    overflow: auto hidden;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--side);
+    scrollbar-width: none;
+  }
+  .pp-list::-webkit-scrollbar {
+    display: none;
+  }
+  .pp-list:focus-visible {
+    outline-offset: -3px;
+  }
+  .pp-row {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    gap: 0;
+    width: min(300px, 100vw - 90px);
+    padding: 14px 16px 18px;
+    border: 0;
+    border-radius: 3px;
+    background: #fffefa;
+    box-shadow: 0 1px 2px rgb(27 33 96 / 0.22), 0 10px 16px -10px rgb(27 33 96 / 0.42);
+    scroll-snap-align: start;
+  }
+  /* The model stands against a wall in its own dye, which takes up what a shorter text leaves. */
+  .pp-room {
+    display: flex;
+    flex: 1 0 auto;
+    flex-direction: column;
+    justify-content: center;
+    order: -1;
+    align-self: stretch;
+    margin: -14px -16px 14px;
+    padding: 12px 16px 6px;
+    border-radius: 3px 3px 0 0;
+    background: var(--wall);
+  }
+  .pp-room[data-of="xeno"] {
+    --wall: #e0467f;
+  }
+  .pp-room[data-of="mindmate-care"] {
+    --wall: #1fa070;
+  }
+  .pp-room[data-of="konveyor"] {
+    --wall: #3f93e6;
+  }
+  .pp-room[data-of="subcon"] {
+    --wall: #ee6a35;
+  }
+  .pp-room[data-of="cittaa-careers"] {
+    --wall: #ffc63d;
+  }
+  .pp-text {
+    margin: 10px 0 14px;
+    line-height: 1.5;
+  }
+  .pp-links {
+    margin-top: auto;
+  }
+  .pp-row .pp-card {
+    touch-action: pan-x pan-y;
+  }
+  .pp-row .pp-card:focus-visible {
+    outline-color: rgb(var(--ink));
+  }
+  /* A finger leaves the row hovered: the sheet keeps its own shadow. */
+  .pp-list .pp-row:hover {
+    box-shadow: 0 1px 2px rgb(27 33 96 / 0.22), 0 10px 16px -10px rgb(27 33 96 / 0.42);
+  }
+}
+@media (min-width: 1024px) {
+  .pp-row {
+    grid-template:
+      "name text card" auto
+      "links text card" 1fr / clamp(200px, 22vw, 278px) minmax(0, 1fr) 250px;
+    column-gap: 28px;
+    row-gap: 12px;
+    padding-block: 28px;
+  }
+  /* Its feet are on the line under the row, and its back page reaches the line above. */
+  .pp-room {
+    margin-block: -28px -27px;
+  }
+}
+
+.pp-card {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y;
+  -webkit-tap-highlight-color: transparent;
+}
+.pp-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  transition: transform var(--pull);
+}
+/* The browser would otherwise set each word again for every angle it is seen from, 5 to 7 ms a frame. */
+.pp-svg text {
+  text-rendering: geometricPrecision;
+}
+button.pp-card {
+  cursor: pointer;
+}
+button.pp-card:active .pp-svg {
+  transform: translateY(var(--press));
+  transition-duration: 60ms;
+}

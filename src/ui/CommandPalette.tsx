@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { profile } from "../data/content";
 import { useToast } from "./Toast";
 import { copyText } from "../utils/copy";
+import { cover, jump, loadShort } from "./scroll/page";
 
 interface Command {
   id: string;
@@ -75,11 +76,28 @@ export function CommandPalette() {
   const commands = useMemo<Command[]>(() => {
     const go = (id: string) => () => {
       setOpen(false);
-      // Smooth or instant is decided in index.css, which honours reduced motion.
-      document.getElementById(id)?.scrollIntoView();
+      jump(id, { cut: true });
     };
     return [
+      ...(loadShort
+        ? [
+            {
+              id: "short",
+              label: "The one-minute version",
+              keywords: "short summary quick brief recruiter",
+              hint: "Sheet",
+              run: () => {
+                setOpen(false);
+                window.dispatchEvent(new Event("open-short"));
+              },
+            },
+          ]
+        : []),
       { id: "work", label: "Go to Work (case studies)", keywords: "case study problems clients", hint: "Section", run: go("work") },
+      { id: "case-sel", label: "Go to SEL", keywords: "case study single enterprise landscape erp crm", hint: "Case", run: go("case-sel") },
+      { id: "case-lnt", label: "Go to L&T", keywords: "case study larsen toubro sub-contracting material", hint: "Case", run: go("case-lnt") },
+      { id: "case-onc", label: "Go to ONC", keywords: "case study rbl bank expense card fintech", hint: "Case", run: go("case-onc") },
+      { id: "case-cittaa", label: "Go to CITTAA", keywords: "case study market go-to-market mental health", hint: "Case", run: go("case-cittaa") },
       { id: "about", label: "Go to About", keywords: "bio who shiv", hint: "Section", run: go("about") },
       { id: "thinking", label: "Go to How I Think", keywords: "process approach method", hint: "Section", run: go("thinking") },
       { id: "projects", label: "Go to Projects", keywords: "builds apps praxis mindmate vantage capintel", hint: "Section", run: go("projects") },
@@ -152,25 +170,39 @@ export function CommandPalette() {
   }, [commands, query]);
 
   useEffect(() => {
+    const reset = () => {
+      setQuery("");
+      setIndex(0);
+      setTerminal(false);
+      setHistory([]);
+    };
     const onKey = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
         setOpen((o) => !o);
-        setQuery("");
-        setIndex(0);
-        setTerminal(false);
-        setHistory([]);
+        reset();
       }
       if (e.key === "Escape") setOpen(false);
     };
+    // Fired by "Search" in the header's menu.
+    const onOpen = () => {
+      setOpen(true);
+      reset();
+    };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    window.addEventListener("open-palette", onOpen);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("open-palette", onOpen);
+    };
   }, []);
 
   useEffect(() => {
     if (!open) return;
     const previous = document.activeElement as HTMLElement | null;
+    cover(true);
     return () => {
+      cover(false);
       // The input outlives this by the exit animation, so it has to give up focus either way.
       inputRef.current?.blur();
       // preventScroll: a "Go to" command is already scrolling somewhere else.
