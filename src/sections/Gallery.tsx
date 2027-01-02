@@ -12,6 +12,7 @@ export interface GalleryPhoto {
   src: string;
   caption: string;
   tall?: boolean;
+  square?: boolean;
 }
 
 const PIN = "(min-width: 768px) and (min-height: 520px)"; // same query as `pin:` in tailwind.config.js
@@ -26,6 +27,10 @@ const PIXELS: Record<string, [number, number]> = {
   "event-01": [1400, 1051],
   "event-03": [1400, 1050],
   "event-10": [1280, 720],
+  "event-11": [809, 607],
+  "event-12": [640, 640],
+  "event-13": [1400, 1050],
+  "event-14": [1400, 788],
 };
 const smallOf = (p: GalleryPhoto) => p.src.replace(/jpg$/, "webp");
 /** The next frame, or a moment later in a window that draws none. */
@@ -46,9 +51,8 @@ const pixelsOf = (p: GalleryPhoto) => PIXELS[fileOf(p.src)] ?? (p.tall ? [933, 1
 const DARK: Record<string, string> = {
   "event-03": "0,47 24,47 27,41.6 32,41 33.5,36 54,36 56,41.6 66,42.4 71,47 100,47",
   "event-05": "0,35 30,42 61,48 72,45.5 100,43",
-  "event-08":
-    "0,25 12,23 15,21.6 27,21.6 29,18.6 33,18.6 36,21.6 48,22 53,20.6 63,19.6 74,20.6 79,18.8 100,18.4",
-  "event-09": "0,37 25.6,37 26,15 84,14 85,37 100,37",
+  "event-15":
+    "0,23 12,21 15,19.8 27,19.8 29,16.8 33,16.8 36,19.8 48,20.2 53,18.8 63,17.8 74,18.8 79,17 100,16.6",
 };
 const SHAPES = Object.fromEntries(
   Object.entries(DARK).map(([file, edge]) => {
@@ -90,13 +94,13 @@ function Print({ p, soon, live, seen, on }: { p: GalleryPhoto; soon: boolean; li
     if (pic.current?.complete && pic.current.naturalWidth) setHere(true);
   }, []);
   const shape = live && !seen && SHAPES[fileOf(p.src)];
-  const ratio = p.tall ? 0.67 : 1.34;
+  const ratio = p.tall ? 0.67 : p.square ? 1 : 1.34;
   return (
     <>
       <img
         ref={pic}
         src={p.src}
-        srcSet={`${smallOf(p)} ${p.tall ? 560 : 840}w, ${p.src} ${pixelsOf(p)[0]}w`}
+        srcSet={`${smallOf(p)} ${Math.min(p.tall ? 560 : 840, pixelsOf(p)[0])}w, ${p.src} ${pixelsOf(p)[0]}w`}
         sizes={`${PIN} calc(min(60vh, 820px) * ${ratio}), calc(min(57vw, 60vh) * ${ratio})`}
         alt=""
         loading={soon ? "eager" : "lazy"}
@@ -104,7 +108,7 @@ function Print({ p, soon, live, seen, on }: { p: GalleryPhoto; soon: boolean; li
         onLoad={() => setHere(true)}
         // It waits for its darkness, or its ceiling would flash up bright.
         style={shape && !here ? { opacity: 0 } : undefined}
-        className={`h-[min(57vw,60vh)] object-cover pin:h-[min(60vh,820px)] ${p.tall ? "aspect-[2/3]" : "aspect-[4/3]"}`}
+        className={`h-[min(57vw,60vh)] object-cover pin:h-[min(60vh,820px)] ${p.tall ? "aspect-[2/3]" : p.square ? "aspect-square" : "aspect-[4/3]"}`}
       />
       {shape && here && <Lights shape={shape} on={on} />}
     </>
@@ -146,7 +150,7 @@ export function Gallery({ photos }: { photos: GalleryPhoto[] }) {
     };
   }, []);
 
-  // All nine photos are fetched while the reader is still two and a half windows away.
+  // All the photos are fetched while the reader is still two and a half windows away.
   const [soon, setSoon] = useState(false);
   useEffect(() => {
     const io = new IntersectionObserver(

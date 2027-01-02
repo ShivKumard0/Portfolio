@@ -392,15 +392,18 @@ export const skillGroups = [
   },
 ];
 
-export const galleryPhotos: { src: string; caption: string; tag: string; tall?: boolean }[] = [
+export const galleryPhotos: { src: string; caption: string; tag: string; tall?: boolean; square?: boolean }[] = [
   { src: "/gallery/event-01.jpg", caption: "Hosting from the VIT Chennai podium, IEEE RAS session", tag: "STAGE" },
   { src: "/gallery/event-03.jpg", caption: "RASCADE hackathon floor, full house under the IEEE RAS banner", tag: "RASCADE" },
   { src: "/gallery/event-07.jpg", caption: "On the floor at HackNight\u00a0'25", tag: "HACKNIGHT", tall: true },
   { src: "/gallery/event-05.jpg", caption: "Packed auditorium at HackNight\u00a0'25, Hack Club VIT Chennai", tag: "HACKNIGHT" },
+  { src: "/gallery/event-11.jpg", caption: "HackNight\u00a0'25, everyone together", tag: "HACKNIGHT" },
   { src: "/gallery/event-02.jpg", caption: "Running the show at RASCADE, IEEE RAS hackathon", tag: "RASCADE", tall: true },
   { src: "/gallery/event-04.jpg", caption: "RASCADE closing, organisers and volunteers on stage", tag: "RASCADE" },
-  { src: "/gallery/event-09.jpg", caption: "Hack Club VIT Chennai crew under the h. marquee", tag: "HACKNIGHT" },
-  { src: "/gallery/event-08.jpg", caption: "The team behind HackNight\u00a0'25", tag: "HACKNIGHT" },
+  { src: "/gallery/event-12.jpg", caption: "On stage at HackNight\u00a0'25, with the team", tag: "HACKNIGHT", square: true },
+  { src: "/gallery/event-15.jpg", caption: "The team behind HackNight\u00a0'25", tag: "HACKNIGHT" },
+  { src: "/gallery/event-13.jpg", caption: "Mission Data Impossible, all of us on stage", tag: "IEEE" },
+  { src: "/gallery/event-14.jpg", caption: "The IEEE RAS stall, with our homemade robot", tag: "IEEE" },
   { src: "/gallery/event-10.jpg", caption: "IEEE Robotics & Automation Society core team", tag: "IEEE" },
 ];
 
